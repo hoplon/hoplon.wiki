@@ -20,8 +20,14 @@ There's probably a load of prior art out there, but just going off the top of my
 * Layout and content are orthogonal
 * Layout can be switched depending on screen resolution/device.
 
+
+## TodoMVC for Layout Engines
+
+This is where we can establish specifications for a reference application in the style of [TodoMVC][2].
+
 ## References
 
 * [Solved by FlexBox][1]
 
 [1]: http://philipwalton.github.io/solved-by-flexbox/
+[2]: http://todomvc.com
