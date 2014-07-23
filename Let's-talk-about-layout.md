@@ -27,7 +27,9 @@ This is where we can establish specifications for a reference application in the
 
 ## References
 
+* [Discussion on the Hoplon discourse site][3]
 * [Solved by FlexBox][1]
 
 [1]: http://philipwalton.github.io/solved-by-flexbox/
 [2]: http://todomvc.com
+[3]: http://hoplon.discoursehosting.net/t/lets-talk-about-layout/223
