@@ -1,5 +1,3 @@
-# Layout
-
 This is a space to gather ideas for new layout engine concepts we can implement in Hoplon applications.
 
 ## Functionality
