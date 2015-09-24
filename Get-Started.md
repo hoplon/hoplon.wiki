@@ -227,7 +227,8 @@ Add this to `index.cljs.hl` after `(def clicks-even? ...)`:
 to this:
 
 ```clojure
-(p :style (cell= (str "color:" color)) (text "clicks-even? = ~{clicks-even?}"))
+(p :style (cell= (str "color:" color))
+  (text "clicks-even? = ~{clicks-even?}"))
 ```
 
 We created an anonymous formula cell over `color` that returns a reactive CSS fragment.  As the value of `clicks` changes, you should see the color of the paragraph change.  Epic.
