@@ -254,7 +254,7 @@ This accomplishes the following
 
 Go ahead and reload the page and open up the JavaScript console.  As you click the button, you'll see the new values of `history` being printed.  `cell=` and `print` used together are an easy way to see what cells are doing without attaching them to DOM nodes.  This is a great way to debug.
 
-### Display sequence into DOM
+### Display sequence in DOM
 
 Now we have a vector of numbers.  Let's see an ordered list of the click cell's history.  Put the following in `body`:
 
