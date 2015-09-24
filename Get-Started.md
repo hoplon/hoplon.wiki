@@ -254,7 +254,7 @@ This accomplishes the following
 
 Go ahead and reload the page and open up the JavaScript console.  As you click the button, you'll see the new values of `history` being printed.  `cell=` and `print` used together are an easy way to see what cells are doing without attaching them to DOM nodes.  This is a great way to debug.
 
-### Map sequence into DOM
+### Display sequence into DOM
 
 Now we have a vector of numbers.  Let's see an ordered list of the click cell's history.  Put the following in `body`:
 
@@ -264,9 +264,9 @@ Now we have a vector of numbers.  Let's see an ordered list of the click cell's 
     (li (text "n was ~{n}"))))
 ```
 
-`loop-tpl` is a macro and we use it in Hoplon to "map" collections from ClojureScript into the DOM.  A special macro is required because DOM nodes don't behave like other objects on the JavaScript heap.  They are not garbage collected.
+First, `loop-tpl` is a macro, and its name is an abbreviation of "loop-template".  It's a macro because it accepts code -- the *template* -- as an argument.  It's used to efficiently display sequential ClojureScript values contained in cells in the DOM.  A special technique is required because DOM nodes don't behave like other objects on the JavaScript heap.  They are not garbage collected.
 
-`loop-tpl` manages the allocation and deallocation of the DOM nodes necessary to map a cell with a sequential value into the DOM, sparing the application programmer the trouble.
+The "template" code is what `loop-tpl` will base the elements it dynamically creates and destroys on.
 
 This would also work, but would cause many DOM nodes to be created that would never be reclaimed, even if `history` got smaller:
 
