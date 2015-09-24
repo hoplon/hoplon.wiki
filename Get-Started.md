@@ -261,7 +261,7 @@ Now we have a vector of numbers.  Let's see an ordered list of the click cell's 
 ```clojure
 (ol
   (loop-tpl :bindings [n history]
-    (li (text "n was ~{n}"))))
+    (li (str "n was " @n))))
 ```
 
 First, `loop-tpl` is a macro, and its name is an abbreviation of "loop-template".  It's a macro because it accepts code -- the *template* -- as an argument.  It's used to efficiently display sequential ClojureScript values contained in cells in the DOM.  A special technique is required because DOM nodes don't behave like other objects on the JavaScript heap.  They are not garbage collected.
@@ -279,10 +279,11 @@ Here is a fancier usage of `loop-tpl` that alternates the background colors of i
 ```clojure
 (ol
   (loop-tpl :bindings [[bg n] (cell= (map vector (cycle ["#eee" "#fff"]) history))]
-    (li :css (cell= {:background-color bg}) (text "n was ~{n}"))))
+    (li :css {:background-color @bg}
+      (text "n was ~{n}"))))
 ```
 
-Notice how destructuring is available in the `:bindings` vector.
+Notice how destructuring is available in the `:bindings` vector.  `bg` and `n` are cells.
 
 ## The end
 
