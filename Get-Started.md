@@ -276,9 +276,11 @@ This would also work, but would cause many DOM nodes to be created that would ne
 
 Here is a fancier usage of `loop-tpl` that alternates the background colors of items in the `ol`:
 
+```clojure
 (ol
   (loop-tpl :bindings [[bg n] (cell= (map vector (cycle ["#eee" "#fff"]) history))]
     (li :css (cell= {:background-color bg}) (text "n was ~{n}"))))
+```
 
 Notice how destructuring is available in the `:bindings` vector.
 
