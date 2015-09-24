@@ -278,7 +278,8 @@ Here is a fancier usage of `loop-tpl` that alternates the background colors of i
 
 ```clojure
 (ol
-  (loop-tpl :bindings [[bg n] (cell= (map vector (cycle ["#eee" "#fff"]) history))]
+  (loop-tpl 
+    :bindings [[bg n] (cell= (map vector (cycle ["#eee" "#fff"]) history))]
     (li :css (cell= {:background-color bg})
       (text "n was ~{n}"))))
 ```
