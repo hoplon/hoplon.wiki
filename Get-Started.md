@@ -130,8 +130,10 @@ updates run:
 
     boot -u
 
-The output if you have an binary that need updating will be something like
-(look at the last 2 lines):
+The output if you have an binary that need updating will contain `#New boot
+executable available:` on the output. Follow the link on the next line of the
+output to get the latest binary (in this case
+`#https://github.com/boot-clj/boot/releases/tag/2.3.0`)
 
     #https://github.com/boot-clj/boot
     #Sun Sep 27 21:30:50 BRT 2015
@@ -140,8 +142,6 @@ The output if you have an binary that need updating will be something like
     #App version: 2.0.0
     #New boot executable available:
     #https://github.com/boot-clj/boot/releases/tag/2.3.0
-
-Follow the link on the last line of the output to get the latest binary.
 
 ### Build for development
 
