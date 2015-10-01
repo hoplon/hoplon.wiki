@@ -52,6 +52,8 @@ to support Hoplon applications, but we've since split the projects and Boot has
 taken on a life of its own. Boot is also useful to have outside of Hoplon
 development and can be used for a wide range of build tasks.
 
+> If you have Boot installed already but see an error like `java.lang.NoSuchMethodError: boot.App.getClojureName()Ljava/lang/String;`, download the latest binary to fix the error.
+
 ## Start from a template
 
 We currently maintain two Leiningen templates for Hoplon projects. One,
