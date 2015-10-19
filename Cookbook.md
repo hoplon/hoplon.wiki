@@ -22,7 +22,8 @@ Then in your `index.cljs.hl` file:
   
   (html
     (body
-      (c :first-attr "herp" 
+      (c/my-namespaced-component
+         :first-attr "herp" 
          :second-attr "derp"
          (div "Hello World!")))))
 ```
