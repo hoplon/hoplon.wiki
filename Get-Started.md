@@ -127,13 +127,13 @@ mentioned. You'll also see:
 
 ### Checking the boot version
 
-You will need and updated version of boot to follow this tutorial. To check for
+You will need an updated version of boot to follow this tutorial. To check for
 updates run:
 
     boot -u
 
-The output if you have an binary that need updating will contain `#New boot
-executable available:` on the output. Follow the link on the next line of the
+The output, if you have a binary that needs updating, will contain `#New boot
+executable available:` in the output. Follow the link on the next line of the
 output to get the latest binary (in this case
 `#https://github.com/boot-clj/boot/releases/tag/2.3.0`)
 
