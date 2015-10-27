@@ -28,3 +28,28 @@ e.g.
 		(.removeAttribute elem "viewBox")
 		(.setAttribute elem "viewBox" value)))
 ```
+
+## `loop-tpl` cannot be a child of a custom component
+
+`loop-tpl` is the way by which hoplon manages a dynamic list of children in a DOM node, adding and removing children from the node as the cell changes. If the parent is a custom element, which will not "exist" on the dom, it cannot be added to or removed from.
+
+```
+(defelem custom-component
+  [_ children]
+  (div children))
+
+;; Below will not work
+(custom-element
+  (loop-tpl :bindings [item items]
+    (div item)))
+```
+
+Instead, for the time being, you will have to wrap the loop-tpl in a containing div (or any other html element that can sensibly contain another element)
+
+```
+(custom-element
+  (div
+    (loop-tpl :bindings [item items]
+      (div item))))
+```
+
