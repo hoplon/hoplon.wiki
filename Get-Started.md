@@ -145,6 +145,10 @@ output to get the latest binary (in this case
     #New boot executable available:
     #https://github.com/boot-clj/boot/releases/tag/2.3.0
 
+### Running on Windows
+
+You will need to make two small changes to the generated files before [[Running on Windows]].
+
 ### Build for development
 
 To start continuous compilation and run a server locally:
