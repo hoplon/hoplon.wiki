@@ -11,3 +11,7 @@ Second, add a line to boot.properties:
 ```
 BOOT_EMIT_TARGET=no
 ```
+
+### Template Differences
+
+The above applies to the hoplon template. But when using the hoplon-castra template, you should only add that one line to the boot.properties file and leave the call to server in the build-boot file unmodified.
