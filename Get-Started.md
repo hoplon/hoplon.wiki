@@ -67,6 +67,8 @@ issuing the following command:
 
     lein new hoplon address-book
 
+> If that command gives you trouble, you might need to upgrade Leiningen.  This tutorial assumes 2.0 or higher.  You can check your version with `lein -v`.
+
 The above command creates an `address-book` directory wherever you ran it. The directory has the following structure:
 
     address-book/
