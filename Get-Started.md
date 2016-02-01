@@ -40,14 +40,9 @@ you, install Java 8 even if you already have 7 or earlier. It's better in
 every way. If you *must* use Java 7 or earlier, it's possible - but you'll
 need to get familiar with Boot's [JVM Options][jvm-options].
 
-### Build tools
+### Build tool
 
-First, while [Leiningen] isn't strictly required for Hoplon development, it's
-useful to have as it's the de facto Clojure build tool. We also distribute our
-starter templates as Leiningen templates, so you'll need to install it to
-follow this document.
-
-Second, you definitely need to install [Boot]. Boot was originally developed
+You definitely need to install [Boot]. Boot was originally developed
 to support Hoplon applications, but we've since split the projects and Boot has
 taken on a life of its own. Boot is also useful to have outside of Hoplon
 development and can be used for a wide range of build tasks.
@@ -56,7 +51,7 @@ development and can be used for a wide range of build tasks.
 
 ## Start from a template
 
-We currently maintain two Leiningen templates for Hoplon projects. One,
+We currently maintain two templates for Hoplon projects. One,
 [hoplon-template](https://github.com/tailrecursion/hoplon-template), scaffolds
 a purely client-side project. The other,
 [hoplon-castra-template](https://github.com/tailrecursion/hoplon-castra-template),
@@ -65,9 +60,9 @@ scaffolds an application with a server component.
 For this tutorial, we'll start with the client-side-only `hoplon-template` by
 issuing the following command:
 
-    lein new hoplon address-book
+    boot -d seancorfield/boot-new new -t hoplon -n address-book
 
-> If that command gives you trouble, you might need to upgrade Leiningen.  This tutorial assumes 2.0 or higher.  You can check your version with `lein -v`.
+> Boot's `-d` option is a quick way to supply a dependency.  In this case, we're specifying a dependency on [seancorfield/boot-new], a library that provides a Boot task, `new`.  `new` creates projects from templates.
 
 The above command creates an `address-book` directory wherever you ran it. The directory has the following structure:
 
@@ -96,7 +91,7 @@ These directories and files, from top to bottom, are:
    could keep our source code in a `pants/` if we wanted by modifying
    `build.boot`. That things like source directories can be configured on a
    per-project basis using Clojure code is a major difference between Boot and
-   Leiningen.
+   [Leiningen].
 1. **src/index.cljs.hl** - This is a file that the Hoplon Boot task will
    process and convert to ClojureScript. Its syntax is ClojureScript, but its
    semantics are Hoplon. More on this next.
@@ -463,6 +458,7 @@ Reality"](https://www.youtube.com/watch?v=UoZyyo2Bwr8)
 [Clojurians]: http://clojurians.net/
 [freenode]: https://freenode.net/
 [Discourse]: http://hoplon.discoursehosting.net/
+[seancorfield/boot-new]: https://github.com/seancorfield/boot-new
 [Leiningen]: https://github.com/technomancy/leiningen
 [task]: https://github.com/boot-clj/boot/wiki/Tasks
 [boot-notify]: https://github.com/jeluard/boot-notify
