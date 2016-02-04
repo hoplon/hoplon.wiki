@@ -144,7 +144,7 @@ output to get the latest binary (in this case
 
 ### Running on Windows
 
-You will need to make a small change to the generated files before [[Running on Windows]].
+You will need to make some small changes to the generated files before [[Running on Windows]].
 
 ### Build for development
 
