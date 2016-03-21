@@ -19,8 +19,23 @@ Defining an element via `defelem` (as opposed to `defn`) can be useful if you wa
   (div :attr11 val11
     "foo")
   (div :attr12 val12
-    "bar")
+    "bar"))
 ```
+
+The custom element defined by `defelem` also supports a simpler syntax without the "unwrapping" of the `attr-map`.
+
+```
+(custom-element
+  {:attr1 val1
+   :attr2 val2
+   :attr3 val3}
+  (div {:attr11 val11}
+    "foo")
+  (div :attr12 val12
+    "bar"))
+```
+
+This is useful if you wish to dynamically assign attributes. As you can see in the above example, the div containing "foo" uses this form.
 
 If the element to be defined is one that doesn't require many parameters, `defn` will suffice.
 
