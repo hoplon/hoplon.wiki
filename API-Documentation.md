@@ -1,13 +1,13 @@
 Complete API documentation is still TODO.
 
 ## defelem
-```
+```clojure
 (defelem name [attr-map children] body)
 ```
 `defelem` is syntactic sugar for `defn`. `attr-map` is a mapping from attr to attr-value, and `children` is a list of child elements.
 
 Defining an element via `defelem` (as opposed to `defn`) can be useful if you want to use the special hoplon syntax for elements, as in:
-```
+```clojure
 (defelem custom-element
   [{:keys [attr1 attr2 attr3] children}]
   ...)
@@ -24,7 +24,7 @@ Defining an element via `defelem` (as opposed to `defn`) can be useful if you wa
 
 The custom element defined by `defelem` also supports a simpler syntax without the "unwrapping" of the `attr-map`.
 
-```
+```clojure
 (custom-element
   {:attr1 val1
    :attr2 val2
@@ -39,7 +39,7 @@ This is useful if you wish to dynamically assign attributes. As you can see in t
 
 If the element to be defined is one that doesn't require many parameters, `defn` will suffice.
 
-```
+```clojure
 (defn custom-element-2 []
   (div :class "predefined-class"
     "foobar"))
