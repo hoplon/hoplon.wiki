@@ -1,5 +1,12 @@
 Complete API documentation is still TODO.
 
+---
+In the meantime,
+please have a look at the auto-generated
+[crossclj documentation](https://crossclj.info/ns/hoplon/latest/hoplon.core.cljs.html)
+to explore the Hoplon API.
+---
+
 ## Defining custom elements with `defelem`
 
 In Hoplon core, all of the standard HTML tags except `body` and `head` are implemented using the private function `make-elem-ctor`. This function simply invokes a little JS interop to create a single HTML tag.
@@ -277,9 +284,3 @@ Allows this to work exactly as we need it to in order to represent HTML:
 (my-list :style "color:red;" "foo" "bar" "baz")
 ;=> (ul :style "color:red;" (li "foo") (li "bar") (li "baz"))
 ```
-
----
-In the meantime,
-please have a look at the auto-generated
-[crossclj documentation](https://crossclj.info/ns/hoplon/latest/hoplon.core.cljs.html)
-to explore the Hoplon API.
