@@ -41,7 +41,7 @@ You should notice two things here:
 
 `attributes` is a map of attribute names as keywords (`:id`, `:class`, `:click`, etc.) to values.
 
-When `defelem` is called it is assumed that all keyword/value pairs will be attributes. Hoplon will consolidate all attributes into a single hashmap `attributes`.
+When `defelem` is called it is assumed that all keyword/value pairs will be **attributes**. Hoplon will consolidate all attributes into a single hashmap `attributes`.
 
 Any `nil` attributes will not be rendered to the DOM. For example, `(div :data-foo nil "foo")` renders as `<div>foo</div>` NOT `<div data-foo>foo</div>` or anything else.
 
@@ -77,7 +77,7 @@ Of course, if we *do* want to pass in a hash map, this will be handled correctly
 
 #### Children
 
-`children` is a list of child elements/tags to facilitate nesting (if only one element/tag is passed in the list will simply be one element in size).
+`children` is a list of **children** elements/tags used to facilitate nested HTML structures (if only one element/tag is passed in the list will simply be one element in size).
 
 When `defelem` is called we do not need to ensure that `children` is a list. It is assumed that anything that is not a keyword/value pair is a child. Hoplon will automatically consolidate all these values into a list and pass it as `children`.
 
