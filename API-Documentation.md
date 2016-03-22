@@ -41,7 +41,7 @@ You should notice two things here:
 
 Any event handler keywords recognised by `do!` will accept either:
 - A callback function to execute when the corresponding event is triggered on the element. The first argument will be the jQuery event, which can be dereferenced to get the value of the element the event was triggered on.
-- `true` to trigger the event on the element.
+- A value like `true` to trigger the event on the element and pass the value to jQuery through `do!`.
 
 e.g.
 
@@ -49,7 +49,7 @@ Respond to the user clicking an `input` by alerting the current text value of th
 
 `(input :type "text" :click #(js/alert @%))`
 
-Toggle visibility of a `div` (works well with Javelin's `cell=`):
+Toggle visibility of a `div` (`true` will show the element, `false` will hide it - Works well with Javelin's `cell=`):
 
 `(div :toggle (cell= show-my-div?))`
 
