@@ -142,13 +142,15 @@ This works:
 ; <div><span>foo</span><span>bar</span></div>
 ```
 
-This does NOT work as only `(span "bar")` is returned, `(span "foo")` is never rendered (siblings at the root of `defelem`):
+This does NOT work:
 
 ```clojure
 (defelem foo-and-bar [_ _] (span "foo") (span "bar"))
 (foo-and-bar)
 ; <span>bar</span>
 ```
+
+The last example fails because only `(span "bar")` is returned by `foo-and-bar`, meaning `(span "foo")` is never rendered.
 
 ### Rationale for defelem
 
