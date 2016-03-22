@@ -37,13 +37,17 @@ You should notice two things here:
 (defelem name [attributes children] body)
 ```
 
-`attributes` is a map of attribute names as keywords (`:id`, `:class`, `:click`, etc.) to values. Any keywords recognized by `do!` will expect a callback function when the corresponding event is triggered on the element, or set the keyword to `true` to trigger the event on the element.
+`attributes` is a map of attribute names as keywords (`:id`, `:class`, `:click`, etc.) to values.
+
+Any event handler keywords recognised by `do!` will accept either:
+- A callback function to execute when the corresponding event is triggered on the element. The first argument will be the jQuery event, which can be dereferenced to get the value of the element the event was triggered on.
+- `true` to trigger the event on the element.
 
 e.g.
 
-Respond to the user clicking a `div`:
+Respond to the user clicking an `input` by alerting the current text value of the input:
 
-`(div :click #(... do something ...))`
+`(input :type "text" :click #(js/alert @%))`
 
 Toggle visibility of a `div` (works well with Javelin's `cell=`):
 
