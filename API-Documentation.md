@@ -57,7 +57,7 @@ e.g.
 
 #### Return values and nesting
 
-As `defelem` is functional, it must *return* the DOM it is building *free of side effects*, not simply call the tag functions. Sibling tags work if nested, but NOT at the root of `defelem`. To create sibling DOM elements at the root of `defelem`, return a seq.
+As `defelem` is functional, it must *return* the DOM it is building *free of side effects* (not simply call the tag functions sequentially). Sibling tags work if nested, but NOT at the root of `defelem`. To create sibling DOM elements at the root of `defelem`, return a seq.
 
 This works:
 
