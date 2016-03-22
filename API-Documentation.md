@@ -112,7 +112,7 @@ or like this:
 ;=> (ul (li {:style "color:red;"}) (li "foo") (li "bar") (li "baz"))
 ```
 
-The problem is that `my-list` does not know the difference between a **attributes** and **children** and so treats everything as a child, wrapping it in an `li`.
+The problem is that `my-list` does not know the difference between **attributes** and **children** and so treats *everything* as a child, wrapping it in an `li`.
 
 `defelem` explicitly separates the two arguments for **attributes** and **children** so that the following:
 
@@ -122,7 +122,7 @@ The problem is that `my-list` does not know the difference between a **attribute
   (ul attributes (map li children)))
 ```
 
-Allows this to work exactly as we'd want it to:
+Allows this to work exactly as we need it to in order to represent HTML:
 
 ```clojure
 (my-list :style "color:red;" "foo" "bar" "baz")
