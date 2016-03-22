@@ -203,6 +203,7 @@ If the DOM structure is simple enough to not need to distinguish between `attrib
     "foobar"))
 
 (custom-element-2)
+; <div class="predefined-class">foobar</div>
 ```
 
 ---
