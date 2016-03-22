@@ -55,7 +55,7 @@ Respond to the user clicking an `input` by alerting the current text value of th
 
 `(input :type "text" :click #(js/alert @%))`
 
-Toggle visibility of a `div` (`true` will show the element, `false` will hide it - works well with Javelin's `cell=`):
+Toggle visibility of a `div` based on the truthiness of the `show-my-div?` cell. `true` will show the element, `false` will hide it:
 
 `(div :toggle (cell= show-my-div?))`
 
