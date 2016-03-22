@@ -100,9 +100,26 @@ Like `attributes`, we can choose to past in a seq of elements if we'd like:
 Putting this all together with `attributes` gives us:
 
 ```clojure
-(c/defelem my-div [attributes children] (c/div :id "cool" (c/span "first") attributes children (span "last")))
-(my-div :class "something" {:data-thingie true} [(c/span "foo") (c/span "bar")] (c/span "bing"))
-; <div id="cool" class="something" data-thingie="data-thingie"><span>first</span><span>foo</span><span>bar</span><span>bing</span><span>last</span></div>
+(c/defelem my-div
+  [attributes children]
+  (c/div  :id "cool"
+          (c/span "first")
+          attributes
+          children
+          (span "last")))
+
+(my-div :class "something"
+        {:data-thingie true}
+        [(c/span "foo") (c/span "bar")]
+        (c/span "bing"))
+
+; <div id="cool" class="something" data-thingie="data-thingie">
+;   <span>first</span>
+;   <span>foo</span>
+;   <span>bar</span>
+;   <span>bing</span>
+;   <span>last</span>
+; </div>
 ```
 
 #### Return values and nesting
