@@ -41,6 +41,8 @@ You should notice two things here:
 
 `attributes` is a map of attribute names as keywords (`:id`, `:class`, `:click`, etc.) to values.
 
+When `defelem` is called it is assumed that all keyword/value pairs will be attributes. Hoplon will consolidate all attributes into a single hashmap `attributes`.
+
 Any event handler keywords recognised by `do!` will accept either:
 - A callback function to execute when the corresponding event is triggered on the element. The first argument will be the jQuery event, which can be dereferenced to get the value of the element the event was triggered on.
 - A value like `true` to trigger the event on the element and pass the value to jQuery through `do!`.
@@ -59,7 +61,7 @@ Toggle visibility of a `div` (`true` will show the element, `false` will hide it
 
 `children` is either a single Hoplon element/tag or a list of child elements/tags to facilitate nesting.
 
-When `defelem` is *called* we do not need to ensure that `children` is a list. It is assumed that anything that is not a keyword/value pair is a child.
+When `defelem` is called we do not need to ensure that `children` is a list. It is assumed that anything that is not a keyword/value pair is a child. Hoplon will automatically consolidate all these values into a list and pass it as `children`.
 
 e.g.
 
