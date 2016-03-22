@@ -37,6 +37,8 @@ You should notice two things here:
 (defelem name [attributes children] body)
 ```
 
+#### Attributes
+
 `attributes` is a map of attribute names as keywords (`:id`, `:class`, `:click`, etc.) to values.
 
 Any event handler keywords recognised by `do!` will accept either:
@@ -53,11 +55,19 @@ Toggle visibility of a `div` (`true` will show the element, `false` will hide it
 
 `(div :toggle (cell= show-my-div?))`
 
-`children` is a list of child elements to facilitate element nesting.
+#### Children
+
+`children` is either a single Hoplon element/tag or a list of child elements/tags to facilitate nesting.
+
+When `defelem` is *called* we do not need to ensure that `children` is a list. It is assumed that anything that is not a keyword/value pair is a child.
 
 e.g.
 
-`(defelem div-with-a-class [_ children] (div :class "super-class" children))`
+```clojure
+(defelem div-with-a-class [_ children] (div :class "super-class" children))
+(div-with-a-class (span "foo") (span "bar"))
+; <div class="super-class"><span>foo</span><span>bar</span></div>
+```
 
 #### Return values and nesting
 
@@ -67,6 +77,7 @@ This works:
 
 ```clojure
 (defelem foo-and-bar [_ _] [(span "foo") (span "bar")])
+(foo-and-bar)
 ; <span>foo</span><span>bar</span>
 ```
 
@@ -74,6 +85,7 @@ This works:
 
 ```clojure
 (defelem foo-and-bar [_ _] (div (span "foo") (span "bar")))
+(foo-and-bar)
 ; <div><span>foo</span><span>bar</span></div>
 ```
 
@@ -81,6 +93,7 @@ This does NOT work as only `(span "bar")` is returned, `(span "foo")` is never r
 
 ```clojure
 (defelem foo-and-bar [_ _] (span "foo") (span "bar"))
+(foo-and-bar)
 ; <span>bar</span>
 ```
 
