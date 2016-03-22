@@ -31,7 +31,7 @@ You should notice two things here:
 1. We pass **attributes** as keywords to the `div` function to either add HTML attributes or bind event handlers (added by jQuery under the hood).
 2. Any other HTML functions we pass to `div` will be rendered as nested **children**.
 
-### defelem
+### The `defelem` macro
 
 ```clojure
 (defelem name [attributes children] body)
@@ -45,9 +45,9 @@ Respond to the user clicking a `div`:
 
 `(div :click #(... do something ...))`
 
-Trigger click on a `div` (works well with Javelin's `cell=`):
+Toggle visibility of a `div` (works well with Javelin's `cell=`):
 
-`(div :click true)`
+`(div :toggle (cell= show-my-div?))`
 
 `children` is a list of child elements to facilitate element nesting.
 
@@ -75,13 +75,13 @@ This does NOT work (siblings at the root of `defelem`):
 
 While Hoplon's native handling of HTML is neat, and more powerful than a traditional template system, it doesn't get us much more than raw HTML if we have to build an entire DOM one tag at a time.
 
-What we really want is the ability to create reusable, parametrized "elements" representing a dynamic (programmable) set of HTML tags that work together in some way.
+What we really want is the ability to create reusable, parametrized **elements** representing a dynamic (programmable) set of HTML tags that work together in some way.
 
-The system that Hoplon core uses to create individual HTML tags is private, and only really suitable for creating single tags. However, Hoplon provides a macro called `defelem` for building these custom elements with an explicit concept of *attributes* and *children*, which we will see the importance of below.
+The system that Hoplon core uses to create individual HTML tags is private, and only really suitable for creating single tags. However, Hoplon provides a macro called `defelem` for building these custom elements with an explicit concept of **attributes** and **children**, which we will see the importance of below.
 
 #### Why not simply use `defn` for HTML tag reuse?
 
-Often, for very simple elements, we could simply use `defn` instead of the `defelem` macro. However, the nature of HTML means handling *attributes* and *children* cleanly quickly becomes problematic.
+Often, for very simple elements, we could simply use `defn` instead of the `defelem` macro. However, the nature of HTML means handling **attributes** and **children** cleanly quickly becomes problematic.
 
 Consider a simple list:
 
@@ -112,9 +112,9 @@ or like this:
 ;=> (ul (li {:style "color:red;"}) (li "foo") (li "bar") (li "baz"))
 ```
 
-The problem is that `my-list` does not know the difference between a *attributes* and *children* and so treats everything as a child, wrapping it in an `li`.
+The problem is that `my-list` does not know the difference between a **attributes** and **children** and so treats everything as a child, wrapping it in an `li`.
 
-`defelem` explicitly separates the two arguments for *attributes* and *children* so that the following:
+`defelem` explicitly separates the two arguments for **attributes** and **children** so that the following:
 
 ```clojure
 (defelem my-list
@@ -132,6 +132,7 @@ Allows this to work exactly as we'd want it to:
 ### Additional syntax tricks
 
 Defining an element via `defelem` (as opposed to `defn`) can be useful if you want to use the special Hoplon syntax for elements, as in:
+
 ```clojure
 (defelem custom-element
   [{:keys [attr1 attr2 attr3] children}]
