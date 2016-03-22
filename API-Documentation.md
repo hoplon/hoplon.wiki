@@ -77,7 +77,7 @@ Of course, if we *do* want to pass in a hash map, this will be handled correctly
 
 #### Children
 
-`children` is either a single Hoplon element/tag or a list of child elements/tags to facilitate nesting.
+`children` is a list of child elements/tags to facilitate nesting (if only one element/tag is passed in the list will simply be one element in size).
 
 When `defelem` is called we do not need to ensure that `children` is a list. It is assumed that anything that is not a keyword/value pair is a child. Hoplon will automatically consolidate all these values into a list and pass it as `children`.
 
