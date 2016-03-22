@@ -152,6 +152,64 @@ This does NOT work:
 
 The last example fails because only `(span "bar")` is returned by `foo-and-bar`, meaning `(span "foo")` is never rendered.
 
+#### Destructuring syntax
+
+Hoplon's `defelem` also supports a form of destructuring where `attributes` is assumed for `:keys` even if only `children` is provided in the signature.
+
+```clojure
+(defelem my-div
+  [{:keys [one two three]} children]
+  [(span one)
+   (div :id two children)
+   (span three)])
+
+(my-div
+  :one "a"
+  :two "b"
+  :three "c"
+  (div :id "thing" "foo")
+  (div :id "other" "bar"))
+
+; <span>a</span>
+; <div id="b">
+;   <div id="thing">foo</div>
+;   <div id="other">bar</div>
+; </div>
+; <span>c</span>
+```
+
+This destructuring syntax also supports hash map arguments for `attributes`. The HTML produced here is identical to the above call to `my-div`:
+
+```clojure
+(my-div
+  {:one "a"
+   :two "b"
+   :three "c"}
+  (div {:id "thing"} "foo")
+  (div :id "other" "bar"))
+```
+
+However, providing both `attributes` and `children` in the signature causes the children tags/elements to be bound to `attributes` and then `children` to be empty - do NOT do this:
+
+```clojure
+(defelem my-div
+  [{:keys [one two three]} attributes children]
+  [(span one)
+   (div :id two children)
+   (span three)])
+
+(my-div
+  :one "a"
+  :two "b"
+  :three "c"
+  (div :id "thing" "foo")
+  (div :id "other" "bar"))
+
+; <span>a</span>
+; <div id="b"></div> <- no children here!
+; <span>c</span>
+```
+
 ### Rationale for defelem
 
 While Hoplon's native handling of HTML is neat, and more powerful than a traditional template system, it doesn't get us much more than raw HTML if we have to build an entire DOM one tag at a time.
@@ -218,43 +276,6 @@ Allows this to work exactly as we need it to in order to represent HTML:
 ```clojure
 (my-list :style "color:red;" "foo" "bar" "baz")
 ;=> (ul :style "color:red;" (li "foo") (li "bar") (li "baz"))
-```
-
-### Additional syntax tricks
-
-Hoplon's `defelem` also supports a special form of destructuring for convenience - it assumes `attributes` for `:keys` even if only `children` is provided in the signature.
-
-```clojure
-(defelem my-div
-  [{:keys [one two three]} children]
-  [(span one)
-   (div :id two children)
-   (span three)])
-
-(my-div
-  :one "a"
-  :two "b"
-  :three "c"
-  (div :id "thing" "foo")
-  (div :id "other" "bar"))
-
-; <span>a</span>
-; <div id="b">
-;   <div id="thing">foo</div>
-;   <div id="other">bar</div>
-; </div>
-; <span>c</span>
-```
-
-This destructuring syntax also supports hash map arguments for `attributes`. The HTML produced here is identical to the above call to `my-div`:
-
-```clojure
-(my-div
-  {:one "a"
-   :two "b"
-   :three "c"}
-  (div {:id "thing} "foo")
-  (div :id "other" "bar"))
 ```
 
 ---
