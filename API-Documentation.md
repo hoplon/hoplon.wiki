@@ -81,7 +81,7 @@ The system that Hoplon core uses to create individual HTML tags is private, and 
 
 #### Why not simply use `defn` for HTML tag reuse?
 
-Often, for very simple elements, we could simply use `defn` instead of the `defelem` macro. However, the nature of HTML means handling **attributes** and **children** cleanly quickly becomes problematic.
+Often, for very simple elements, we could simply use `defn` instead of the `defelem` macro. However, the nature of HTML means handling **attributes** and **children** cleanly becomes problematic.
 
 Consider a simple list:
 
