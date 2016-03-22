@@ -222,37 +222,40 @@ Allows this to work exactly as we need it to in order to represent HTML:
 
 ### Additional syntax tricks
 
-Defining an element via `defelem` (as opposed to `defn`) can be useful if you want to use the special Hoplon syntax for elements, as in:
+Hoplon's `defelem` also supports a special form of destructuring for convenience - it assumes `attributes` for `:keys` even if `children` is provided.
 
 ```clojure
-(defelem custom-element
-  [{:keys [attr1 attr2 attr3] children}]
-  ...)
+(defelem my-div
+  [{:keys [one two three]} children]
+  [(span one)
+   (div :id two children)
+   (span three)])
 
-(custom-element
-  :attr1 val1
-  :attr2 val2
-  :attr3 val3
-  (div :attr11 val11
-    "foo")
-  (div :attr12 val12
-    "bar"))
+(my-div
+  :one "a"
+  :two "b"
+  :three "c"
+  (div :id "thing" "foo")
+  (div :id "other" "bar"))
+
+; <span>a</span>
+; <div id="b">
+;   <div id="thing">foo</div>
+;   <div id="other">bar</div>
+; </div>
+; <span>c</span>
 ```
 
-The custom element defined by `defelem` also supports a simpler syntax without the "unwrapping" of `attributes`.
+This destructuring syntax also supports hash map arguments for `attributes`. The HTML produced here is identical to the above call to `my-div`:
 
 ```clojure
-(custom-element
-  {:attr1 val1
-   :attr2 val2
-   :attr3 val3}
-  (div {:attr11 val11}
-    "foo")
-  (div :attr12 val12
-    "bar"))
+(my-div
+  {:one "a"
+   :two "b"
+   :three "c"}
+  (div {:id "thing} "foo")
+  (div :id "other" "bar"))
 ```
-
-This is useful if you wish to dynamically assign attributes. As you can see in the above example, the `div` containing `"foo"` uses this form.
 
 ---
 In the meantime,
