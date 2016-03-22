@@ -65,15 +65,24 @@ As `defelem` is functional, it must *return* the DOM it is building *free of sid
 
 This works:
 
-`(defelem foo-and-bar [_ _] [(span "foo") (span "bar")])`
+```clojure
+(defelem foo-and-bar [_ _] [(span "foo") (span "bar")])
+; <span>foo</span><span>bar</span>
+```
 
 This works:
 
-`(defelem foo-and-bar [_ _] (div (span "foo") (span "bar")))`
+```clojure
+(defelem foo-and-bar [_ _] (div (span "foo") (span "bar")))
+; <div><span>foo</span><span>bar</span></div>
+```
 
 This does NOT work as only `(span "bar")` is returned (siblings at the root of `defelem`):
 
-`(defelem foo-and-bar [_ _] (span "foo") (span "bar"))`
+```clojure
+(defelem foo-and-bar [_ _] (span "foo") (span "bar"))
+; <span>bar</span>
+```
 
 ### Rationale for defelem
 
