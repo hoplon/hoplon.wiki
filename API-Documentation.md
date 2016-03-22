@@ -77,7 +77,7 @@ This works:
 ; <div><span>foo</span><span>bar</span></div>
 ```
 
-This does NOT work as only `(span "bar")` is returned (siblings at the root of `defelem`):
+This does NOT work as only `(span "bar")` is returned, `(span "foo")` is never rendered (siblings at the root of `defelem`):
 
 ```clojure
 (defelem foo-and-bar [_ _] (span "foo") (span "bar"))
