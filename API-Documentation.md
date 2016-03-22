@@ -61,6 +61,14 @@ We can pass attributes straight through to child elements/tags in combination wi
 
 `(defelem html-range [attributes _] (input :type "range" attributes))`
 
+Of course, if we *do* want to pass in a hash map, this will be handled correctly too:
+
+```clojure
+(defelem my-div [attributes children] (div attributes children))
+(my-div {:id "hash-me"} "foo")
+; <div id="hash-me">foo</div>
+```
+
 #### Children
 
 `children` is either a single Hoplon element/tag or a list of child elements/tags to facilitate nesting.
