@@ -222,7 +222,7 @@ Allows this to work exactly as we need it to in order to represent HTML:
 
 ### Additional syntax tricks
 
-Hoplon's `defelem` also supports a special form of destructuring for convenience - it assumes `attributes` for `:keys` even if `children` is provided.
+Hoplon's `defelem` also supports a special form of destructuring for convenience - it assumes `attributes` for `:keys` even if only `children` is provided in the signature.
 
 ```clojure
 (defelem my-div
