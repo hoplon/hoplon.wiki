@@ -28,7 +28,7 @@ We can write the following Hoplon code:
 ```
 You should notice two things here:
 
-1. We pass **attributes** as keywords to the `div` function to either add HTML attributes or bind event handlers (added by jQuery under the hood).
+1. We pass **attributes** as keywords to the `div` function to either add HTML attributes or work with events (handled by jQuery under the hood).
 2. Any other HTML functions we pass to `div` will be rendered as nested **children**.
 
 ### The `defelem` macro
