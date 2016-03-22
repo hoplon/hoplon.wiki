@@ -43,6 +43,8 @@ You should notice two things here:
 
 When `defelem` is called it is assumed that all keyword/value pairs will be attributes. Hoplon will consolidate all attributes into a single hashmap `attributes`.
 
+Any `nil` attributes will not be rendered to the DOM. For example, `(div :data-foo nil "foo")` renders as `<div></div>` NOT `<div data-foo></div>` or similar.
+
 Any event handler keywords recognised by `do!` will accept either:
 - A callback function to execute when the corresponding event is triggered on the element. The first argument will be the jQuery event, which can be dereferenced to get the value of the element the event was triggered on.
 - A value like `true` to trigger the event on the element and pass the value to jQuery through `do!`.
@@ -85,6 +87,22 @@ e.g.
 (defelem div-with-a-class [_ children] (div :class "super-class" children))
 (div-with-a-class (span "foo") (span "bar"))
 ; <div class="super-class"><span>foo</span><span>bar</span></div>
+```
+
+Like `attributes`, we can choose to past in a seq of elements if we'd like:
+
+```clojure
+(defelem my-div [_ children] (div children))
+(my-div [(span "foo") (span "bar")] (span "bing"))
+; <div><span>foo</span><span>bar</span><span>bing</span></div>
+```
+
+Putting this all together with `attributes` gives us:
+
+```clojure
+(c/defelem my-div [attributes children] (c/div :id "cool" (c/span "first") attributes children (span "last")))
+(my-div :class "something" {:data-thingie true} [(c/span "foo") (c/span "bar")] (c/span "bing"))
+; <div id="cool" class="something" data-thingie="data-thingie"><span>first</span><span>foo</span><span>bar</span><span>bing</span><span>last</span></div>
 ```
 
 #### Return values and nesting
