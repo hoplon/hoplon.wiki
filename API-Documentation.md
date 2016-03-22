@@ -67,7 +67,7 @@ This works:
 
 `(defelem foo-and-bar [_ _] (div (span "foo") (span "bar")))`
 
-This does NOT work (siblings at the root of `defelem`):
+This does NOT work as only `(span "bar")` is returned (siblings at the root of `defelem`):
 
 `(defelem foo-and-bar [_ _] (span "foo") (span "bar"))`
 
