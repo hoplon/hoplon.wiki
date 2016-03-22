@@ -83,7 +83,7 @@ The system that Hoplon core uses to create individual HTML tags is private, and 
 
 Often, for very simple elements, we could simply use `defn` instead of the `defelem` macro. However, the nature of HTML means handling **attributes** and **children** cleanly becomes problematic.
 
-Consider a simple list:
+Consider a simple list as a regular function:
 
 ```clojure
 (defn my-list
