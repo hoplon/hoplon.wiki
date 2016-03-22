@@ -1,18 +1,138 @@
 Complete API documentation is still TODO.
 
-## defelem
+## Defining custom elements with `defelem`
+
+In Hoplon core, all of the standard HTML tags except `body` and `head` are implemented using the private function `make-elem-ctor`. This function simply invokes a little JS interop to create a single HTML tag.
+
+This facilitates building HTML directly through nested clojure functions.
+
+To create this HTML:
+
+`<div id="great-id" onclick="alert('foo!');"><h1>Hello world!</h1><strong><em>Hoplon is pretty sweet!</em></strong></div>`
+
+We can write the following Hoplon code:
+
+```clojure
+(div
+  :id "great-id"
+  :click #(js/alert "!")
+
+  (h1 "Hello world!")
+  (strong
+    (em "Hoplon is pretty sweet!")))
+```
+You should notice two things here:
+
+1. We pass *attributes* as keywords to the `div` function to either add HTML attributes or bind event handlers (added by jQuery under the hood).
+2. Any other HTML functions we pass to `div` will be rendered as nested *children*.
+
+### defelem
+
 ```clojure
 (defelem name [attributes children] body)
 ```
-`defelem` is mostly syntactic sugar for `defn` to help cleanly separate the two arguments for "attributes" and "children". `attributes` is a map of attribute names as keywords (`:id`, `:class`, `:click`, etc.) to values, and `children` is a list of child elements to facilitate element nesting.
 
-Defining an element via `defelem` (as opposed to `defn`) can be useful if you want to use the special hoplon syntax for elements, as in:
+`attributes` is a map of attribute names as keywords (`:id`, `:class`, `:click`, etc.) to values. Any keywords recognized by `do!` will expect a callback function when the corresponding event is triggered on the element, or set the keyword to `true` to trigger the event on the element.
+
+e.g.
+
+Respond to the user clicking a `div`:
+
+`(div :click #(... do something ...))`
+
+Trigger click on a `div` (works well with Javelin's `cell=`):
+
+`(div :click true)`
+
+`children` is a list of child elements to facilitate element nesting.
+
+e.g.
+
+`(defelem div-with-a-class [_ children] (div :class "super-class" children))`
+
+#### Return values and nesting
+
+`defelem` must *return* the DOM it is building, not simply call the tag functions. Sibling tags work if nested, but NOT at the root of `defelem`. To create sibling DOM elements at the root of `defelem`, return a seq.
+
+This works:
+
+`(defelem foo-and-bar [_ _] [(span "foo") (span "bar")])`
+
+This works:
+
+`(defelem foo-and-bar [_ _] (div (span "foo") (span "bar")))`
+
+This does NOT work (siblings at the root of `defelem`):
+
+`(defelem foo-and-bar [_ _] (span "foo") (span "bar"))`
+
+### Rationale for defelem
+
+While Hoplon's native handling of HTML is neat, and more powerful than a traditional template system, it doesn't get us much more than raw HTML if we have to build an entire DOM one tag at a time.
+
+What we really want is the ability to create reusable, parametrized "elements" representing a dynamic (programmable) set of HTML tags that work together in some way.
+
+The system that Hoplon core uses to create individual HTML tags is private, and only really suitable for creating single tags. However, Hoplon provides a macro called `defelem` for building these custom elements with an explicit concept of *attributes* and *children*, which we will see the importance of below.
+
+#### Why not simply use `defn` for HTML tag reuse?
+
+Often, for very simple elements, we could simply use `defn` instead of the `defelem` macro. However, the nature of HTML means handling *attributes* and *children* cleanly quickly becomes problematic.
+
+Consider a simple list:
+
+```clojure
+(defn my-list
+  [& items]
+  (ul (map li items)))
+```
+
+This works fine when you call it like this:
+
+```clojure
+(my-list "foo" "bar" "baz")
+;=> (ul (li "foo") (li "bar") (li "baz"))
+```
+
+But not when you call it like this:
+
+```clojure
+(my-list :style "color:red;" "foo" "bar" "baz")
+;=> (ul (li :style) (li "color:red;") (li "foo") (li "bar") (li "baz"))
+```
+
+or like this:
+
+```clojure
+(my-list {:style "color:red;"} "foo" "bar" "baz")
+;=> (ul (li {:style "color:red;"}) (li "foo") (li "bar") (li "baz"))
+```
+
+The problem is that `my-list` does not know the difference between a *attributes* and *children* and so treats everything as a child, wrapping it in an `li`.
+
+`defelem` explicitly separates the two arguments for *attributes* and *children* so that the following:
+
+```clojure
+(defelem my-list
+  [attributes children]
+  (ul attributes (map li children)))
+```
+
+Allows this to work exactly as we'd want it to:
+
+```clojure
+(my-list :style "color:red;" "foo" "bar" "baz")
+;=> (ul :style "color:red;" (li "foo") (li "bar") (li "baz"))
+```
+
+### Additional syntax tricks
+
+Defining an element via `defelem` (as opposed to `defn`) can be useful if you want to use the special Hoplon syntax for elements, as in:
 ```clojure
 (defelem custom-element
   [{:keys [attr1 attr2 attr3] children}]
   ...)
 
-(custom-element 
+(custom-element
   :attr1 val1
   :attr2 val2
   :attr3 val3
@@ -37,7 +157,7 @@ The custom element defined by `defelem` also supports a simpler syntax without t
 
 This is useful if you wish to dynamically assign attributes. As you can see in the above example, the `div` containing `"foo"` uses this form.
 
-If the element to be defined is one that doesn't need to carefully handle attributes and nested children, `defn` can suffice.
+If the DOM structure is simple enough to not need to distinguish between `attributes` and `children`, `defn` can be used as normal.
 
 ```clojure
 (defn custom-element-2 []
