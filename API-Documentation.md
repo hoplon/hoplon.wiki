@@ -164,7 +164,18 @@ The system that Hoplon core uses to create individual HTML tags is private, and 
 
 Often, for very simple elements, we could simply use `defn` instead of the `defelem` macro. However, the nature of HTML means handling **attributes** and **children** cleanly becomes problematic.
 
-Consider a simple list as a regular function:
+If the DOM structure is simple/static enough to not need any distinction between `attributes` and `children`, `defn` can be used as normal:
+
+```clojure
+(defn preset-div []
+  (div :class "predefined-class"
+    "foobar"))
+
+(preset-div)
+; <div class="predefined-class">foobar</div>
+```
+
+However, consider a simple list as a regular function:
 
 ```clojure
 (defn my-list
@@ -243,17 +254,6 @@ The custom element defined by `defelem` also supports a simpler syntax without t
 ```
 
 This is useful if you wish to dynamically assign attributes. As you can see in the above example, the `div` containing `"foo"` uses this form.
-
-If the DOM structure is simple enough to not need to distinguish between `attributes` and `children`, `defn` can be used as normal.
-
-```clojure
-(defn custom-element-2 []
-  (div :class "predefined-class"
-    "foobar"))
-
-(custom-element-2)
-; <div class="predefined-class">foobar</div>
-```
 
 ---
 In the meantime,
