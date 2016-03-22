@@ -103,10 +103,10 @@ Putting this all together with `attributes` gives us:
 (defelem my-div
   [attributes children]
   (div  :id "cool"
-          (span "first")
-          attributes
-          children
-          (span "last")))
+        (span "first")
+        attributes
+        children
+        (span "last")))
 
 (my-div :class "something"
         {:data-thingie true}
