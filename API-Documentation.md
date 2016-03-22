@@ -57,6 +57,10 @@ Toggle visibility of a `div` (`true` will show the element, `false` will hide it
 
 `(div :toggle (cell= show-my-div?))`
 
+We can pass attributes straight through to child elements/tags in combination with additional keyword/value pairs to simply set/enforce some values but inherit others.
+
+`(defelem html-range [attributes _] (input :type "range" attributes))`
+
 #### Children
 
 `children` is either a single Hoplon element/tag or a list of child elements/tags to facilitate nesting.
