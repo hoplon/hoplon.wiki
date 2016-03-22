@@ -43,7 +43,7 @@ You should notice two things here:
 
 When `defelem` is called it is assumed that all keyword/value pairs will be attributes. Hoplon will consolidate all attributes into a single hashmap `attributes`.
 
-Any `nil` attributes will not be rendered to the DOM. For example, `(div :data-foo nil "foo")` renders as `<div>foo</div>` NOT `<div data-foo>foo</div>` or similar.
+Any `nil` attributes will not be rendered to the DOM. For example, `(div :data-foo nil "foo")` renders as `<div>foo</div>` NOT `<div data-foo>foo</div>` or anything else.
 
 Any event handler keywords recognised by `do!` will accept either:
 - A callback function to execute when the corresponding event is triggered on the element. The first argument will be the jQuery event, which can be dereferenced to get the value of the element the event was triggered on.
