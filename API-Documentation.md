@@ -20,7 +20,7 @@ We can write the following Hoplon code:
 ```clojure
 (div
   :id "great-id"
-  :click #(js/alert "!")
+  :click #(js/alert "foo!")
 
   (h1 "Hello world!")
   (strong
