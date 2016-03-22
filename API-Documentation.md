@@ -194,6 +194,13 @@ This destructuring syntax also supports hash map arguments for `attributes`. The
    :three "c"}
   (div {:id "thing"} "foo")
   (div :id "other" "bar"))
+
+; <span>a</span>
+; <div id="b">
+;   <div id="thing">foo</div>
+;   <div id="other">bar</div>
+; </div>
+; <span>c</span>
 ```
 
 However, providing both `attributes` and `children` in the signature causes the children tags/elements to be bound to `attributes` and then `children` to be empty - do NOT do this:
