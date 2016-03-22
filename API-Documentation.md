@@ -59,7 +59,11 @@ Toggle visibility of a `div` (`true` will show the element, `false` will hide it
 
 We can pass attributes straight through to child elements/tags in combination with additional keyword/value pairs to simply set/enforce some values but inherit others.
 
-`(defelem html-range [attributes _] (input :type "range" attributes))`
+```clojure
+(defelem html-range [attributes _] (input :type "range" attributes))`
+(html-range :min 1 :max 5)
+; <input type="range" min="1" max="5" />
+```
 
 Of course, if we *do* want to pass in a hash map, this will be handled correctly too:
 
