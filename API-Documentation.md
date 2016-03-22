@@ -77,7 +77,7 @@ While Hoplon's native handling of HTML is neat, and more powerful than a traditi
 
 What we really want is the ability to create reusable, parametrized **elements** representing a dynamic (programmable) set of HTML tags that work together in some way.
 
-The system that Hoplon core uses to create individual HTML tags is private, and only really suitable for creating single tags. However, Hoplon provides a macro called `defelem` for building these custom elements with an explicit concept of **attributes** and **children**, which we will see the importance of below.
+The system that Hoplon core uses to create individual HTML tags is private, and only really suitable for defining individual HTML specification compliant tags anyway. However, Hoplon provides a macro called `defelem` for building these custom elements with an explicit concept of **attributes** and **children**, which we will see the importance of below.
 
 #### Why not simply use `defn` for HTML tag reuse?
 
