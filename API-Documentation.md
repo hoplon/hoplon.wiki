@@ -4,7 +4,7 @@ Complete API documentation is still TODO.
 ```clojure
 (defelem name [attr-map children] body)
 ```
-`defelem` is syntactic sugar for `defn`. `attr-map` is a mapping from attr to attr-value, and `children` is a list of child elements.
+`defelem` is mostly syntactic sugar for `defn` to help cleanly separate the two arguments for "attributes" and "children". `attr-map` is a mapping from attr to attr-value, and `children` is a list of child elements.
 
 Defining an element via `defelem` (as opposed to `defn`) can be useful if you want to use the special hoplon syntax for elements, as in:
 ```clojure
