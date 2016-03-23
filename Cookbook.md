@@ -1,3 +1,5 @@
+[Namespaces](#namespaces)
+
 # Namespaces
 
 Splitting your work into multiple namespaces is good practice, and keeps your code manageable and clean. For some, it might not be immediately obvious how to do this in hoplon, given the `.cljs.hl` extension.  Treat it like any clojure/script namespace by creating a new file, and declaring your namespace. This file should have the `.cljs.hl` extension.
