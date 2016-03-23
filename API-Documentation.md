@@ -57,7 +57,8 @@ Any `nil` attributes will NOT trigger `on!` or `do!` and will NOT be rendered to
 We can pass attributes straight through to child elements/tags in combination with additional keyword/value pairs to simply set/enforce some values but inherit others.
 
 ```clojure
-(defelem html-range [attributes _] (input :type "range" attributes))`
+(defelem html-range [attributes _] 
+  (input :type "range" attributes))
 (html-range :min 1 :max 5)
 ; <input type="range" min="1" max="5" />
 ```
