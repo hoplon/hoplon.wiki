@@ -54,28 +54,6 @@ Any `nil` attributes will not be rendered to the DOM. For example, `(div :data-f
 
 All **attribute values** are handled based on their data type. Functions will be handled by the `on!` multimethod and all other values will be handled by the `do!` multimethod.
 
-#### The `on!` multimethod
-
-Any **attributes** that have function values will be handled by the `on!` multimethod. Hoplon core only implements the default case for the multimethod, which will simply bind the passed function to the jQuery event with the same name as the attribute key.
-
-When the event triggers the bound event, the first argument will be the jQuery event. Hoplon implements `IDeref` for the jQuery event to call jQuery's own `.val` on the event's original target element.
-
-As an example, we can use `on!` to respond to the user clicking (triggering the `:click` event) on an `input` by alerting the current text value of the input:
-
-`(input :type "text" :click #(js/alert @%))`
-
-Even though `on!` is provided only with a default case, the multimethod exists so that custom function binding outside of what jQuery provides can be handled in a standard way.
-
-Any event handler keywords recognised by `do!` will accept either:
-- A callback function to execute when the corresponding event is triggered on the element. The first argument will be the jQuery event, which can be dereferenced to get the value of the element the event was triggered on.
-- A value like `true` to trigger the event on the element and pass the value to jQuery through `do!`.
-
-
-
-Toggle visibility of a `div` based on the truthiness of the `show-my-div?` cell. `true` will show the element, `false` will hide it:
-
-`(div :toggle (cell= show-my-div?))`
-
 We can pass attributes straight through to child elements/tags in combination with additional keyword/value pairs to simply set/enforce some values but inherit others.
 
 ```clojure
@@ -91,6 +69,58 @@ Of course, if we *do* want to pass in a hash map, this will be handled correctly
 (my-div {:id "hash-me"} "foo")
 ; <div id="hash-me">foo</div>
 ```
+
+##### The `on!` multimethod
+
+Any **attributes** that have function values will be handled by the `on!` multimethod. Hoplon core only implements the default case for the multimethod, which will simply bind the passed function to the jQuery event with the same name as the attribute key.
+
+When the event triggers the bound event, the first argument will be the jQuery event. Hoplon implements `IDeref` for the jQuery event to call jQuery's own `.val` on the event's original target element.
+
+As an example, we can use `on!` to respond to the user clicking (triggering the `:click` event) on an `input` by alerting the current text value of the input:
+
+`(input :type "text" :click #(js/alert @%))`
+
+Even though `on!` is provided only with a default case, the multimethod exists so that custom function binding outside of what jQuery provides can be handled in a standard way.
+
+##### The `do!` multimethod
+
+All values that are not functions are expected to "do something" to the element. The default behaviour implemented by Hoplon simply adds the key/value attribute pair as a key/value HTML pair (as we saw above).
+
+For example, the hash map `{:class "my-class"}` adds the HTML class "my-class":
+
+```clojure
+(div {:class "my-class"} "foo")
+; <div class="my-class">foo</div>
+```
+
+Unlike the `on!` multimethod, Hoplon implements quite a few special cases for the `do!` multimethod beyond the basic attribute handling.
+
+`:value`: Set the HTML value of the element (not just the `value` attribute). Supports checkboxes and text values.
+
+`:attr`: Used by the default case to set attributes. Expects `:attr {key value}`.
+
+`:class`: Takes either a map of classes or a HTML-style class string as `"class-one class-two class-three"` and ensures these classes are on the element.
+
+`:css`: Takes a hash map of CSS rules and applies them to the element.
+
+For example:
+
+```clojure
+(div :css {:border "1px solid red" :color "green"} "foo")
+; <div style="border:1px solid red; color: green;">foo</div>
+```
+
+`:toggle`: Toggle visibility of a `div`. Any `true` value will show the element, `false` and `nil` will hide it.
+
+Using Javelin cells to dynamically show/hide a div:
+
+`(div :toggle (cell= show-my-div?))`
+
+`:slide-toggle`: Follows the same logic as `:toggle`, but with a slide up/down animation.
+
+`:fade-toggle`: Follows the same logic as `:toggle`, but with a fade in/out animation.
+
+`:focus`: Pass anything `true` to trigger a `focus` event. Pass `false` or `nil` to trigger `focusout` on the element.
 
 #### Children
 
