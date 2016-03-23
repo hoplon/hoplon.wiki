@@ -80,7 +80,7 @@ As an example, we can use `on!` to respond to the user clicking (triggering the 
 
 `(input :type "text" :click #(js/alert @%))`
 
-Even though `on!` is provided only with a default case, the multimethod exists so that custom function binding outside of what jQuery provides can be handled in a standard way.
+Even though `on!` is provided only with a default case, the multimethod exists so that custom function binding outside of what jQuery provides can be handled in a standard way. Note that when implementing the `on!` multimethod, you are responding to the event being *bound*, NOT the callback being executed.
 
 ##### The `do!` multimethod
 
