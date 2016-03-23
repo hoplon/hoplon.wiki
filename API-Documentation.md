@@ -48,7 +48,7 @@ You should notice two things here:
 
 `attributes` is a map of attribute names as keywords (`:id`, `:class`, `:click`, etc.) to values.
 
-When `defelem` is called it is assumed that all keyword/value pairs will be **attributes**. Hoplon will consolidate all attributes into a single hashmap `attributes`.
+When `defelem` is called it is assumed that all consecutive keyword/value pairs before the first element to break the pattern will be **attributes**. Hoplon will consolidate all attributes into a single hashmap `attributes`.
 
 All **attribute values** are handled based on their data type. Functions will be handled by the `on!` multimethod and all other values will be handled by the `do!` multimethod.
 
