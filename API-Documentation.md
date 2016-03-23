@@ -97,9 +97,7 @@ Unlike the `on!` multimethod, Hoplon implements quite a few special cases for th
 
 | Attribute | Description |
 | --- | --- |
-| `:attr` | Used by the default case to set HTML key/value attributes. Expects `:attr {key value}`.
-
-If `value` is `false` the `key` attribute will be removed even if previously set. |
+| `:attr` | Used by the default case to set HTML key/value attributes. Expects `:attr {key value}`. <br /><br />If `value` is `false` the `key` attribute will be removed even if previously set. |
 
 `:value`
 
