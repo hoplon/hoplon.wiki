@@ -97,10 +97,10 @@ Unlike the `on!` multimethod, Hoplon implements quite a few special cases for th
 
 <table>
   <tr>
-    <th>Attribute keyword</th><th>Description</th>
+    <th width=200>Attribute keyword</th><th>Description</th>
   </tr>
   <tr>
-    <td>
+    <td align="center">
       <code>:attr</code>
     </td>
     <td>
@@ -111,7 +111,7 @@ Unlike the `on!` multimethod, Hoplon implements quite a few special cases for th
   </tr>
 
   <tr>
-    <td>
+    <td align="center">
       <code>:value</code>
     </td>
     <td>
@@ -120,52 +120,127 @@ Unlike the `on!` multimethod, Hoplon implements quite a few special cases for th
   </tr>
 
   <tr>
-    <td>
+    <td align="center">
       <code>:class</code>
     </td>
     <td>
       Takes either a map of classes as keywords and <code>true</code>/<code>false</code> or a HTML-style class string as <code>"class-one class-two class-three"</code> and ensures these classes are on the element.
-      <br /><br />
-      HTML-style class strings can only append new classes to an existing element, they do not examine or modify anything that may already exist. This is important when working dynamically with <code>cell=</code>.
-      <br /><br />
-      For example, consider the following:
-      <br /><br />
-      <div class="highlight highlight-source-clojure">
-<pre>
+      <br /><br />HTML-style class strings can only append new classes to an existing element, they do not examine or modify anything that may already exist. This is important when working dynamically with <code>cell=</code>.
+      <br /><br />For example, consider the following:
+      <br /><br /><pre>
 (def foo? (cell true))
-(input :class (cell= (if foo? "a b" "a")
-; <input class="a b" />
+(input :class (cell= (if foo? "a b" "a")))
 </pre>
-      </div>
-      <br /><br />
-      If <code>foo?</code> changes to <code>false</code> at a later time, after the input has already rendered with both <code>a</code> and <code>b</code> classes, the class <code>b</code> will NOT be removed.
-      <br /><br />
-<pre>
-; After the code above has already run...
-(reset! foo? false)
-; The input does NOT lose the "b" class.
-; <input class="a b" />
-</pre>
-Providing a map of classes as keywords with <code>true</code> or <code>false</code> allows us to <em>enforce</em> the existence or absence of a class.
-<br /><br />
-For the same example above, using a hash map:
-<br />
-<pre>
+      This will create an <code>input</code> with both classes <code>a</code> and <code>b</code>.
+      <br /><br />If <code>foo?</code> changes to <code>false</code> at a later time, after the input has already rendered, the class <code>b</code> will NOT be removed.
+      <br /><br />Providing a map of classes as keywords with <code>true</code> or <code>false</code> is more verbose but allows us to <em>enforce</em> the existence or absence of a class.
+      <br /><br />For the same example above, using a hash map:
+      <br /><pre>
 (def foo? (cell true))
 (input :class {:a true :b (cell= (if foo? true))})
-; <input class="a b" />
 </pre>
-<br /><br />
-We can now remove class <code>b</code> by updating <code>foo?</code>:
-<br />
+      We can now remove class <code>b</code> by updating <code>foo?</code> to <code>false</code>.
+    </td>
+  </tr>
+
+
+  <tr>
+    <td align="center">
+      <code>:css</code>
+    </td>
+    <td>
+      Takes a hash map of CSS rules and applies them to the element.
 <pre>
-; After the code above has already run...
-(reset! foo? false)
-; The input WILL remove the "b" class.
-; <input class="b" />
+(div :css {:border "1px solid red" :color "green"} "foo")
 </pre>
     </td>
   </tr>
+
+  <tr>
+    <td align="center">
+      <code>:toggle</code>
+    </td>
+    <td>
+      Toggle visibility of a <code>div</code>. Any <code>true</code> value will show the element, <code>false</code> and <code>nil</code> will hide it.
+      <br /><br />Example using Javelin cells to dynamically show/hide a div:
+<pre>
+(div :toggle (cell= show-my-div?))
+</pre>
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <code>:slide-toggle</code>
+    </td>
+    <td>
+      Follows the same logic as <code>:toggle</code>, but with a slide up/down animation.
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <code>:fade-toggle</code>
+    </td>
+    <td>
+      Follows the same logic as <code>:toggle</code>, but with a fade in/out animation.
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <code>:focus</code>
+    </td>
+    <td>
+      Pass anything <code>true</code> to trigger a <code>focus</code> event. Pass <code>false</code> or <code>nil</code> to trigger <code>focusout</code> on the element.
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <code>:select</code>
+    </td>
+    <td>
+      Pass anything <code>true</code> to trigger a <code>select</code> event on the element.
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <code>:focus-select</code>
+    </td>
+    <td>
+      The value of <code>:focus-select</code> is passed to <code>:focus</code> and then <code>:select</code>.
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <code>:text</code>
+    </td>
+    <td>
+      The value passed is converted to a string and set as the text of the element using jQuery's <code>.text</code> method.
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <code>:html</code>
+    </td>
+    <td>
+      The value is passed as-is to be used as the inner HTML of the element using jQuery's <code>.html</code> method.
+    </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <code>:scroll-to</code>
+    </td>
+    <td>
+      Pass anything <code>true</code> to scroll the top of the page to the position of the element with an animation.
+    </td>
+  </tr>
+
 </table>
 
 #### Children
