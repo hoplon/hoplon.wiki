@@ -1,6 +1,6 @@
-[Namespaces](#namespaces)
-[Attribute Inheritance](#attribute-namespaces)
-[Custom Events](#custom-events)
+* [Namespaces](#namespaces)
+* [Attribute Inheritance](#attribute-namespaces)
+* [Custom Events](#custom-events)
 
 # Namespaces
 
