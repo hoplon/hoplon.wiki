@@ -95,21 +95,78 @@ For example, the hash map `{:class "my-class"}` adds the HTML class "my-class":
 
 Unlike the `on!` multimethod, Hoplon implements quite a few special cases for the `do!` multimethod beyond the basic attribute handling.
 
-| Attribute | Description |
-| --- | --- |
-| `:attr` | Used by the default case to set HTML key/value attributes. <br />Expects `:attr {key value}`. <br /><br />If `value` is `false` the `key` attribute will be removed even if previously set. |
-| `:value` | Set the HTML value of the element (not just the `value` attribute). Supports checkboxes with `true`/`false` and text values. |
-| `:class` | Takes either a map of classes as keywords and `true`/`false` or a HTML-style class string as `"class-one class-two class-three"` and ensures these classes are on the element.<br /><br />HTML-style class strings can only append new classes to an existing element, they do not examine anything that may already exist. This is important when working with `cell=`.<br /><br />For example, let's say we have the following:<br />`(def foo? (cell true))`<br />`(input :class (cell= (if foo? "a b" "a")`<br />`; <input class="a b" />`<br /><br />If `foo?` changes to `false` at a later time, after the input has already rendered with both `a` and `b` classes, the class `b` will NOT be removed.<br />`; After the code above has already run...`<br />`(reset! foo? false)`<br />`; The input does NOT lose the "b" class.`<br />`; <input class="a b" />`<br /><br />Providing a map of classes as keywords with `true` or `false` allows us to *enforce* the existence or absence of a class.<br /><br />For the same example above, using a hash map:<br />`(def foo? (cell true))`<br />`(input :class {:a true :b (cell= (if foo? true))})`<br />`; <input class="a b" />`<br /><br />We can now remove class `b` by updating `foo?`:<br />`; After the code above has already run...`<br />`(reset! foo? false)`<br />`; The input WILL remove the "b" class.`<br />`; <input class="b" />` |
-| `:css` | Takes a hash map of CSS rules and applies them to the element. <br /><br />For example:<br /><br />`(div :css {:border "1px solid red" :color "green"} "foo")`<br />`; <div style="border:1px solid red; color: green;">foo</div>` |
-| `:toggle` | Toggle visibility of a `div`. Any `true` value will show the element, `false` and `nil` will hide it. <br /><br />Using Javelin cells to dynamically show/hide a div:<br /><br />`(div :toggle (cell= show-my-div?))` |
-| `:slide-toggle` | Follows the same logic as `:toggle`, but with a slide up/down animation. |
-| `:fade-toggle` | Follows the same logic as `:toggle`, but with a fade in/out animation. |
-| `:focus` | Pass anything `true` to trigger a `focus` event. Pass `false` or `nil` to trigger `focusout` on the element. |
-| `:select` | Pass anything `true` to trigger a `select` event on the element. |
-| `:focus-select` | The value of `:focus-select` is passed to `:focus` and then `:select`. |
-| `:text` | The value passed is converted to a string and set as the text of the element using jQuery's `.text` method. |
-| `:html` | The value is passed as-is to be used as the inner HTML of the element using jQuery's `.html` method. |
-| `:scroll-to` | Pass anything `true` to scroll the top of the page to the position of the element with an animation. |
+<table>
+  <tr>
+    <th>Attribute keyword</th><th>Description</th>
+  </tr>
+  <tr>
+    <td>
+      <code>:attr</code>
+    </td>
+    <td>
+      Used by the default case to set HTML key/value attributes. <br />
+      Expects <code>:attr {key value}</code>. <br /><br />
+      If <code>value</code> is <code>false</code> the <code>key</code> attribute will be removed even if previously set.
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <code>:value</code>
+    </td>
+    <td>
+      Set the HTML value of the element (not just the <code>value</code> attribute). Supports checkboxes with <code>true</code>/<code>false</code> and text values.
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <code>:class</code>
+    </td>
+    <td>
+      Takes either a map of classes as keywords and <code>true</code>/<code>false</code> or a HTML-style class string as <code>"class-one class-two class-three"</code> and ensures these classes are on the element.
+      <br /><br />
+      HTML-style class strings can only append new classes to an existing element, they do not examine or modify anything that may already exist. This is important when working dynamically with <code>cell=</code>.
+      <br /><br />
+      For example, consider the following:
+      <br /><br />
+      <div class="highlight highlight-source-clojure">
+<pre>
+(def foo? (cell true))
+(input :class (cell= (if foo? "a b" "a")
+; <input class="a b" />
+</pre>
+      </div>
+      <br /><br />
+      If <code>foo?</code> changes to <code>false</code> at a later time, after the input has already rendered with both <code>a</code> and <code>b</code> classes, the class <code>b</code> will NOT be removed.
+      <br /><br />
+<pre>
+; After the code above has already run...
+(reset! foo? false)
+; The input does NOT lose the "b" class.
+; <input class="a b" />
+</pre>
+Providing a map of classes as keywords with <code>true</code> or <code>false</code> allows us to <em>enforce</em> the existence or absence of a class.
+<br /><br />
+For the same example above, using a hash map:
+<br />
+<pre>
+(def foo? (cell true))
+(input :class {:a true :b (cell= (if foo? true))})
+; <input class="a b" />
+</pre>
+<br /><br />
+We can now remove class <code>b</code> by updating <code>foo?</code>:
+<br />
+<pre>
+; After the code above has already run...
+(reset! foo? false)
+; The input WILL remove the "b" class.
+; <input class="b" />
+</pre>
+    </td>
+  </tr>
+</table>
 
 #### Children
 
