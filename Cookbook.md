@@ -1,6 +1,6 @@
 * [Namespaces](#namespaces)
 * [Attribute Inheritance](#attribute-namespaces)
-* [Custom Events](#custom-events)
+* [Dragging](#dragging)
 
 # Namespaces
 
@@ -76,7 +76,7 @@ This neat trick extends to other attributes like the click event.
 
 Of course, use in moderation.
 
-# Custom Events
+# Dragging
 
 The `on` multimethod is useful here.
 (TODO: Flesh this out)
