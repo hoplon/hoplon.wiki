@@ -95,13 +95,20 @@ For example, the hash map `{:class "my-class"}` adds the HTML class "my-class":
 
 Unlike the `on!` multimethod, Hoplon implements quite a few special cases for the `do!` multimethod beyond the basic attribute handling.
 
+<table>
+<tr>
+<td>
+`:attr`
+</td>
+<td>
+Used by the default case to set HTML key/value attributes. Expects `:attr {key value}`. If `value` is `false` the `key` attribute will be removed even if previously set.
+</td>
+</tr>
+</table>
+
 `:value`
 
 Set the HTML value of the element (not just the `value` attribute). Supports checkboxes with `true`/`false` and text values.
-
-`:attr`
-
-Used by the default case to set HTML key/value attributes. Expects `:attr {key value}`. If `value` is `false` the `key` attribute will be removed even if previously set.
 
 `:class`
 
