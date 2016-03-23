@@ -72,7 +72,7 @@ Of course, if we *do* want to pass in a hash map, this will be handled correctly
 
 ##### The `on!` multimethod
 
-Any **attributes** that have function values will be handled by the `on!` multimethod. Hoplon core only implements the default case for the multimethod, which will simply bind the passed function to the jQuery event with the same name as the attribute key.
+Any **attributes** that have **function values** will be handled by the `on!` multimethod. Hoplon core only implements the default case for the multimethod, which will simply bind the passed function to the jQuery event with the same name as the attribute key.
 
 When the event triggers the bound event, the first argument will be the jQuery event. Hoplon implements `IDeref` for the jQuery event to call jQuery's own `.val` on the event's original target element.
 
