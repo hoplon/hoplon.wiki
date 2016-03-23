@@ -52,15 +52,25 @@ When `defelem` is called it is assumed that all keyword/value pairs will be **at
 
 Any `nil` attributes will not be rendered to the DOM. For example, `(div :data-foo nil "foo")` renders as `<div>foo</div>` NOT `<div data-foo>foo</div>` or anything else.
 
+All **attribute values** are handled based on their data type. Functions will be handled by the `on!` multimethod and all other values will be handled by the `do!` multimethod.
+
+#### The `on!` multimethod
+
+Any **attributes** that have function values will be handled by the `on!` multimethod. Hoplon core only implements the default case for the multimethod, which will simply bind the passed function to the jQuery event with the same name as the attribute key.
+
+When the event triggers the bound event, the first argument will be the jQuery event. Hoplon implements `IDeref` for the jQuery event to call jQuery's own `.val` on the event's original target element.
+
+As an example, we can use `on!` to respond to the user clicking (triggering the `:click` event) on an `input` by alerting the current text value of the input:
+
+`(input :type "text" :click #(js/alert @%))`
+
+Even though `on!` is provided only with a default case, the multimethod exists so that custom function binding outside of what jQuery provides can be handled in a standard way.
+
 Any event handler keywords recognised by `do!` will accept either:
 - A callback function to execute when the corresponding event is triggered on the element. The first argument will be the jQuery event, which can be dereferenced to get the value of the element the event was triggered on.
 - A value like `true` to trigger the event on the element and pass the value to jQuery through `do!`.
 
-e.g.
 
-Respond to the user clicking an `input` by alerting the current text value of the input:
-
-`(input :type "text" :click #(js/alert @%))`
 
 Toggle visibility of a `div` based on the truthiness of the `show-my-div?` cell. `true` will show the element, `false` will hide it:
 
