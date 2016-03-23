@@ -95,9 +95,9 @@ For example, the hash map `{:class "my-class"}` adds the HTML class "my-class":
 
 Unlike the `on!` multimethod, Hoplon implements quite a few special cases for the `do!` multimethod beyond the basic attribute handling.
 
-`:value`: Set the HTML value of the element (not just the `value` attribute). Supports checkboxes and text values.
+`:value`: Set the HTML value of the element (not just the `value` attribute). Supports checkboxes with `true`/`false` and text values.
 
-`:attr`: Used by the default case to set attributes. Expects `:attr {key value}`.
+`:attr`: Used by the default case to set HTML key/value attributes. Expects `:attr {key value}`. If `value` is `false` the `key` attribute will be removed even if previously set.
 
 `:class`: Takes either a map of classes as keywords and `true`/`false` or a HTML-style class string as `"class-one class-two class-three"` and ensures these classes are on the element.
 
@@ -135,7 +135,7 @@ We can now remove class `b` by updating `foo?`:
 ```clojure
 ; After the code above has already run...
 (reset! foo? false)
-; The input removes the "b" class.
+; The input WILL remove the "b" class.
 ; <input class="b" />
 ```
 
@@ -159,6 +159,16 @@ Using Javelin cells to dynamically show/hide a div:
 `:fade-toggle`: Follows the same logic as `:toggle`, but with a fade in/out animation.
 
 `:focus`: Pass anything `true` to trigger a `focus` event. Pass `false` or `nil` to trigger `focusout` on the element.
+
+`:select`: Pass anything `true` to trigger a `select` event on the element.
+
+`:focus-select`: The value of `:focus-select` is passed to `:focus` and then `:select`.
+
+`:text`: The value passed is converted to a string and set as the text of the element using jQuery's `.text` method.
+
+`:html`: The value is passed as-is to be used as the inner HTML of the element using jQuery's `.html` method.
+
+`:scroll-to`: Pass anything `true` to scroll the top of the page to the position of the element with an animation.
 
 #### Children
 
