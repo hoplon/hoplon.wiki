@@ -99,7 +99,45 @@ Unlike the `on!` multimethod, Hoplon implements quite a few special cases for th
 
 `:attr`: Used by the default case to set attributes. Expects `:attr {key value}`.
 
-`:class`: Takes either a map of classes or a HTML-style class string as `"class-one class-two class-three"` and ensures these classes are on the element.
+`:class`: Takes either a map of classes as keywords and `true`/`false` or a HTML-style class string as `"class-one class-two class-three"` and ensures these classes are on the element.
+
+HTML-style class strings can only append new classes to an existing element, they do not examine anything that may already exist. This is important when working with `cell=`.
+
+For example, let's say we have the following:
+
+```clojure
+(def foo? (cell true))
+(input :class (cell= (if foo? "a b" "a")
+; <input class="a b" />
+```
+
+If `foo?` changes to `false` at a later time, after the input has already rendered with both `a` and `b` classes, the class `b` will NOT be removed.
+
+```clojure
+; After the code above has already run...
+(reset! foo? false)
+; The input does NOT lose the "b" class.
+; <input class="a b" />
+```
+
+Providing a map of classes as keywords with `true` or `false` allows us to *enforce* the existence or absence of a class.
+
+For the same example above, using a hash map:
+
+```clojure
+(def foo? (cell true))
+(input :class {:a true :b (cell= (if foo? true))})
+; <input class="a b" />
+```
+
+We can now remove class `b` by updating `foo?`:
+
+```clojure
+; After the code above has already run...
+(reset! foo? false)
+; The input removes the "b" class.
+; <input class="b" />
+```
 
 `:css`: Takes a hash map of CSS rules and applies them to the element.
 
