@@ -50,9 +50,9 @@ You should notice two things here:
 
 When `defelem` is called it is assumed that all keyword/value pairs will be **attributes**. Hoplon will consolidate all attributes into a single hashmap `attributes`.
 
-Any `nil` attributes will not be rendered to the DOM. For example, `(div :data-foo nil "foo")` renders as `<div>foo</div>` NOT `<div data-foo>foo</div>` or anything else.
-
 All **attribute values** are handled based on their data type. Functions will be handled by the `on!` multimethod and all other values will be handled by the `do!` multimethod.
+
+Any `nil` attributes will trigger `on!` or `do!` and will not be rendered to the DOM. For example, `(div :data-foo nil "foo")` renders as `<div>foo</div>` NOT `<div data-foo>foo</div>` or anything else.
 
 We can pass attributes straight through to child elements/tags in combination with additional keyword/value pairs to simply set/enforce some values but inherit others.
 
