@@ -94,7 +94,7 @@ For example, the hash map `{:class "my-class"}` adds the HTML class "my-class":
 ; <div class="my-class">foo</div>
 ```
 
-`do!` treats Javelin cells as values differently to regular cljs values by adding a watch on their value and retrigger `do!` every time the cell changes. This enables efficient, real time DOM manipulation backed by Javelin.
+`do!` treats Javelin cells as values differently to regular cljs values by adding a watch on their value to retrigger `do!` every time the cell changes. This enables efficient, real time DOM manipulation backed by Javelin.
 
 For example:
 
