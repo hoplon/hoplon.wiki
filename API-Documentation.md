@@ -94,6 +94,28 @@ For example, the hash map `{:class "my-class"}` adds the HTML class "my-class":
 ; <div class="my-class">foo</div>
 ```
 
+`do!` treats Javelin cells as values differently to regular cljs values by adding a watch on their value and retrigger `do!` every time the cell changes. This enables efficient, real time DOM manipulation backed by Javelin.
+
+For example:
+
+```clojure
+(def add-class (cell true))
+(div :class (cell= (if add-class "my-class")) "foo")
+; <div class="my-class">foo</div>
+(reset! add-class false)
+; <div>foo</div> <-- class removed automatically!
+```
+
+Note that `do!` will only detect cells passed as the value and not walk through collections/structured data to attempt to find cells. This means the following will NOT work (won't update dynamically):
+
+```clojure
+(def add-class (cell true))
+; This will not update dynamically as `do!` is not being passed a cell.
+(div :class {"my-class" add-class} "foo")
+; This will also not update dynamically, for the same reason.
+(div :class {"my-class" (cell= add-class)} "foo")
+```
+
 Unlike the `on!` multimethod, Hoplon implements quite a few special cases for the `do!` multimethod beyond the basic attribute handling.
 
 <table>
