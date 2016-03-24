@@ -138,9 +138,9 @@ Unlike the `on!` multimethod, Hoplon implements quite a few special cases for th
       <br /><br />For the same example above, using a hash map:
       <br /><pre>
 (def foo? (cell true))
-(input :class {:a true :b (cell= (if foo? true))})
+(input :class (cell= {:a true :b foo?}))
 </pre>
-      We can now remove class <code>b</code> by updating <code>foo?</code> to <code>false</code>.
+      We can now remove class <code>b</code> by updating <code>foo?</code> to <code>false</code>. Note also that the <code>cell=</code> MUST wrap the hash, or the `:class` will not be updated dynamically.
     </td>
   </tr>
 
