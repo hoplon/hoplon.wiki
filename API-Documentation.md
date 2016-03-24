@@ -140,7 +140,7 @@ Unlike the `on!` multimethod, Hoplon implements quite a few special cases for th
 (def foo? (cell true))
 (input :class (cell= {:a true :b foo?}))
 </pre>
-      We can now remove class <code>b</code> by updating <code>foo?</code> to <code>false</code>. Note also that the <code>cell=</code> MUST wrap the hash, or the `:class` will not be updated dynamically.
+      We can now remove class <code>b</code> by updating <code>foo?</code> to <code>false</code>. Note also that the <code>cell=</code> MUST wrap the whole hash map, or the `:class` will not be updated dynamically.
     </td>
   </tr>
 
