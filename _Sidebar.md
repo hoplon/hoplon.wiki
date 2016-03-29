@@ -14,9 +14,12 @@
 - [[For Emacs users]]
 - [[Cookbook]]
 - [[Raw material]]
-- [[Hoplon with Polymer]]
 - [[How is a hl file different?]]
 - [[Packaging]]
+
+## Hoplon with...
+
+- [[Hoplon with Polymer]]
 
 # Castra
 
