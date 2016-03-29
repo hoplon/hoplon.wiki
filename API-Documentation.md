@@ -15,7 +15,7 @@ This facilitates building HTML directly through nested clojure functions.
 
 To create this HTML:
 
-```
+```html
 <div id="great-id" onclick="alert('foo!');">
   <h1>Hello world!</h1>
   <strong><em>Hoplon is pretty sweet!</em></strong>
