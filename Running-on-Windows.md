@@ -1,1 +1,0 @@
-This page has been moved to [boot.clj](https://github.com/boot-clj/boot/wiki/Running-on-Windows).
