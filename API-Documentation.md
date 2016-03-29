@@ -9,7 +9,7 @@ please have a look at the auto-generated [crossclj documentation](https://crossc
 
 ## Defining custom elements with `defelem`
 
-In Hoplon core, all of the standard HTML tags except `body` and `head` are implemented using the private function `make-elem-ctor`. (make element constructor) This function simply invokes a little JS interop to create a single HTML tag.
+In Hoplon core, all of the standard HTML tags except `body` and `head` are implemented using the private function `make-elem-ctor`. (For the uninitiated, ctor usually refers to "constructor".) This function simply invokes a little JS interop to create a single HTML tag.
 
 This facilitates building HTML directly through nested clojure functions.
 
