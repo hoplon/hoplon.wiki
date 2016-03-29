@@ -1,59 +1,37 @@
-they're still using static allocation, objects are cached
+# Cell Conditionals
 
-[10:09] 
-but they are removed from and reinserted into the dom
+Statically allocated dom conditionals around javelin cells.
 
-[10:09] 
-like for example:
+DOM objects are conditionally inserted/removed based on the cell values. When objects are removed they are cached for future cell changes.
 
-[10:09] 
- ```(if-tpl pred?
-  (div "hello")
-  (div "world"))
+> A small demo...
+
+```clj
+    (def pred? (cell= true))
+
+    (if-tpl pred?
+      (div "hello")
+      (div "world"))
+
+    //in dom
+    <div "hello">
 ```
 
-[10:09] 
-there will be only one div in the DOM
+> A caching demo...
 
-[10:10] 
-depending on whether the `pred?` cell is true or false
-
-[10:10] 
-but the divs are constructed only once
-
-[10:10] 
-so
-
-[10:10] 
- ```(if-tpl pred?
-  (do (.log js/console "making div 1") (div "one"))
-  (do (.log js/console "making div 2") (div "two")))
+```clj
+    (if-tpl pred?
+      (do (.log js/console "making div 1") (div "one"))
+      (do (.log js/console "making div 2") (div "two")))
 ```
 
-[10:11] 
-if you then do
+Thanks to caching the div is only constructed once! Alternating `pred?` every second will swap div's...
 
-[10:11] 
- ```(with-interval 1000 (swap! pred? not))
+```clj
+    (with-interval 1000 (swap! pred? not))
 ```
 
-[10:11] 
-you will have in the DOM the two divs alternating every second
-
-[10:11] 
-but the console will only show two lines of output
-
-[10:12] 
-because the elements are constructed only once
-
-[10:12] 
-and lazily, so "making div 2" will not be logged until the `pred?` cell is false
-
-[10:12] 
-that's the static allocation part
-
-[10:13] 
-is that waht you were asking?
+However the console will only show two lines of output. Additionally construction is lazy, so div's will only be created once they are designated by `pred?`.
 
 
 micha [10:38 AM] 
