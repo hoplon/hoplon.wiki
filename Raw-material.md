@@ -16,7 +16,7 @@ See more here: https://gist.github.com/ds300/e999180e504c81bae0f3
 Due to the way jQuery deals with adding and removing classes to DOM Elements, class names are converted to lower case. In the event of attributes that are case sensitive like `viewBox` in SVGs, you must override the `do!` multimethod.
 
 e.g.
-```
+```clj
 (defmethod do! :viewBox
 	[elem _ value]
 	(if (= false value)
@@ -28,7 +28,7 @@ e.g.
 
 `loop-tpl` is the way by which hoplon manages a dynamic list of children in a DOM node, adding and removing children from the node as the cell changes. If the parent is a custom element, which will not "exist" on the dom, it cannot be added to or removed from.
 
-```
+```clj
 (defelem custom-component
   [_ children]
   (div children))
@@ -41,7 +41,7 @@ e.g.
 
 Instead, for the time being, you will have to wrap the loop-tpl in a containing div (or any other html element that can sensibly contain another element)
 
-```
+```clj
 (custom-element
   (div
     (loop-tpl :bindings [item items]
