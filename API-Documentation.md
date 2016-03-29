@@ -71,6 +71,32 @@ Of course, if we *do* want to pass in a hash map, this will be handled correctly
 ; <div id="hash-me">foo</div>
 ```
 
+Normal clojure destructuring works with `defelem`:
+
+```clojure
+(defelem my-div
+  [{:keys [one two three]} children]
+  [(span one)
+   (div :id two children)
+   (span three)])
+
+(my-div
+  :one "a"
+  :two "b"
+  :three "c"
+  (div :id "thing" "foo")
+  (div :id "other" "bar"))
+
+; <span>a</span>
+; <div id="b">
+;   <div id="thing">foo</div>
+;   <div id="other">bar</div>
+; </div>
+; <span>c</span>
+```
+
+This will work with either a map of attributes passed in as the first argument, or with the keyword/value pairs which are collected in a map internally and destructured the same way. 
+
 ##### The `on!` multimethod
 
 Any **attributes** that have **function values** will be handled by the `on!` multimethod. Hoplon core only implements the default case for this multimethod, which will simply bind the passed function to the jQuery event with the same name as the attribute key.
@@ -342,71 +368,6 @@ This does NOT work:
 ```
 
 The last example fails because only `(span "bar")` is returned by `foo-and-bar`, meaning `(span "foo")` is never rendered.
-
-#### Destructuring syntax
-
-Hoplon's `defelem` also supports a form of destructuring where `attributes` is assumed for `:keys` even if only `children` is provided in the signature.
-
-```clojure
-(defelem my-div
-  [{:keys [one two three]} children]
-  [(span one)
-   (div :id two children)
-   (span three)])
-
-(my-div
-  :one "a"
-  :two "b"
-  :three "c"
-  (div :id "thing" "foo")
-  (div :id "other" "bar"))
-
-; <span>a</span>
-; <div id="b">
-;   <div id="thing">foo</div>
-;   <div id="other">bar</div>
-; </div>
-; <span>c</span>
-```
-
-This destructuring syntax also supports hash map arguments for `attributes`. The HTML produced here is identical to the above call to `my-div`:
-
-```clojure
-(my-div
-  {:one "a"
-   :two "b"
-   :three "c"}
-  (div {:id "thing"} "foo")
-  (div :id "other" "bar"))
-
-; <span>a</span>
-; <div id="b">
-;   <div id="thing">foo</div>
-;   <div id="other">bar</div>
-; </div>
-; <span>c</span>
-```
-
-However, providing both `attributes` and `children` in the signature causes the children tags/elements to be bound to `attributes` and then `children` to be empty - do NOT do this:
-
-```clojure
-(defelem my-div
-  [{:keys [one two three]} attributes children]
-  [(span one)
-   (div :id two children)
-   (span three)])
-
-(my-div
-  :one "a"
-  :two "b"
-  :three "c"
-  (div :id "thing" "foo")
-  (div :id "other" "bar"))
-
-; <span>a</span>
-; <div id="b"></div> <- no children here!
-; <span>c</span>
-```
 
 ### Rationale for defelem
 
