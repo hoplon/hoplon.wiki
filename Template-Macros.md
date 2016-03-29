@@ -34,3 +34,10 @@ Thanks to caching the div is only constructed once! Alternating `pred?` every se
 However the console will only show two lines of output. Additionally construction is lazy, so div's will only be created once they are needed.
 
 Cached objects are stored outside the DOM, even tho these items are not "visible" they may not be garbage-collected.
+
+The list of all template macros are as follows. All of these macros with the exception of loop and case are modeled after the standard clojure flow controls, and you may expect the usage and signature to match.
+- `loop-tpl`
+- `for-tpl`
+- `if-tpl`
+- `case-tpl`
+- `cond-tpl`
