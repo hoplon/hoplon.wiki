@@ -1,6 +1,12 @@
+* [Cell Printing](#cell-printing)
 * [Namespaces](#namespaces)
 * [Attribute Inheritance](#attribute-namespaces)
 * [Dragging](#dragging)
+
+# Cell Printing
+
+If you want to see how the `thingy-cell` cell changes
+you can always do `(cell= (pr :thingy thingy-cell))`
 
 # Namespaces
 
