@@ -1,4 +1,5 @@
 # Hoplon
+![](http://hoplon.io/images/logos/hoplon-logo.png)
 
 ## API
 
