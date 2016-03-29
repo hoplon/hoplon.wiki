@@ -47,3 +47,7 @@ The list of all template macros are as follows. All of these macros with the exc
 - `if-tpl`
 - `case-tpl`
 - `cond-tpl`
+
+## Caveats and Gotchas
+
+As of this writing, template macros must exist as children of elements. See https://github.com/hoplon/hoplon/wiki/Raw-material#loop-tpl-cannot-be-a-child-of-a-custom-component
