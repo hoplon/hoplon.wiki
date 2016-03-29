@@ -1,4 +1,4 @@
-# Cell Conditionals
+# Template Macros
 
 Statically allocated dom conditionals around javelin cells.
 
