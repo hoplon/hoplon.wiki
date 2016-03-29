@@ -4,7 +4,7 @@ Statically allocated dom conditionals around javelin cells.
 
 DOM objects are conditionally inserted/removed based on the cell values. When objects are removed they are cached for future cell changes.
 
-> A small demo...
+#### Template Macros control flow
 
 ```clj
     (def pred? (cell= true))
@@ -12,12 +12,16 @@ DOM objects are conditionally inserted/removed based on the cell values. When ob
     (if-tpl pred?
       (div "hello")
       (div "world"))
+```
+> ...which renders in the DOM as:
 
-    //in dom
-    <div "hello">
+```html
+  <div "hello">
 ```
 
-> A caching demo...
+
+#### They also cache their results
+When we say "cache", we don't mean that the template will at all be rendered outdated and static. The formula cells within that component will work as expected. Caching simply means that the template won't be rebuilt each time the condition changes.
 
 ```clj
     (if-tpl pred?
@@ -34,6 +38,8 @@ Thanks to caching the div is only constructed once! Alternating `pred?` every se
 However the console will only show two lines of output. Additionally construction is lazy, so div's will only be created once they are needed.
 
 Cached objects are stored outside the DOM, even tho these items are not "visible" they may not be garbage-collected.
+
+#### The List
 
 The list of all template macros are as follows. All of these macros with the exception of loop and case are modeled after the standard clojure flow controls, and you may expect the usage and signature to match.
 - `loop-tpl`
