@@ -4,6 +4,7 @@
 ## API
 
 - [[API Documentation]]
+- [[Attribute Multimethods]]
 - [[HLisp]]
 - [[HLisp Comments]]
 - [[Template Macros]]
