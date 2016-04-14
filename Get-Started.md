@@ -148,7 +148,11 @@ You will need to make some small changes to the generated files before [Running 
 
 ### Build for development
 
-To start continuous compilation and run a server locally:
+First, `cd` into the newly-created project's directory:
+
+    cd address-book
+
+Then start continuous compilation and run a server locally:
 
     boot dev
 
