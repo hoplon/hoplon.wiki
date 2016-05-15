@@ -164,9 +164,9 @@ Just do:
 
     boot prod
 
-Then, copy static files that appeared in your project `/target` dir.
+Then, copy the static files that appeared in your project's `/target` dir.
 Host these files with your favorite hosting provider.
-If you want to your project to be in clojure for server-side, please use hoplon castra template https://github.com/tailrecursion/hoplon-castra-template
+If you want to your project to be in Clojure on the server-side, you can use the [hoplon-castra template](https://github.com/tailrecursion/hoplon-castra-template)
 
 ## Editing
 
