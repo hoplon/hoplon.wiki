@@ -158,6 +158,16 @@ Then start continuous compilation and run a server locally:
 
 Then, open [http://localhost:8000/](http://localhost:8000/) and see a greeting.
 
+### Build for production
+
+Just do:
+
+    boot prod
+
+Then, copy static files that appeared in your project `/target` dir.
+Host these files with your favorite hosting provider.
+If you want to your project to be in clojure for server-side, please use hoplon castra template https://github.com/tailrecursion/hoplon-castra-template
+
 ## Editing
 
 Next, open up `src/index.cljs.hl` in your editor. You'll see something like this:
