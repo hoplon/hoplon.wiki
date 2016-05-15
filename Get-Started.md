@@ -170,7 +170,7 @@ If you want to your project to be in Clojure on the server-side, you can use the
 
 ## Editing
 
-Next, open up `src/index.cljs.hl` in your editor. You'll see something like this:
+After doing `boot dev` it is time for live editing! Open up `src/index.cljs.hl` in your editor. You'll see something like this:
 
 ```clojure
 (page "index.html")
