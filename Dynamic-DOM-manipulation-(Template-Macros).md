@@ -41,7 +41,7 @@ For example, we replace our above red/black example with `if-tpl`, a template ma
 (if-tpl red? (div :id "red") (span :id "black"))
 ; We have `<div id="red"></div>` in the DOM.
 ; At this point template rule #1 guarantees that the black span
-; does not exist anywhere in the DOM or in memory as it has not yet been created.
+; does not exist anywhere in the DOM or in memory as it is not yet needed.
 
 ; B
 (reset! red? false)
