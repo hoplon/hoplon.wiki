@@ -4,7 +4,7 @@
 ## API
 
 - [[Defining custom elements with defelem]]
-- [[Attribute Multimethods]]
+- [[HTML attributes and event handlers]]
 - [[HLisp]]
 - [[HLisp Comments]]
 - [[Template Macros]]
