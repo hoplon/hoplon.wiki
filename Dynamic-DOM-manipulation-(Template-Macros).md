@@ -28,7 +28,7 @@ Hoplon provides 5 macros to dynamically control the DOM through Javelin cells mo
 - `case-tpl`
 - `cond-tpl`
 
-Each of these macros ensures two rules that together avoid the memory leak from the example above:
+Each of these macros enforce two rules that together avoid the memory leak from the example above:
 
 1. Only the minimum DOM required to match current cell values will be created
 2. DOM elements are only ever created once. They will be reused if needed, never rebuilt.
