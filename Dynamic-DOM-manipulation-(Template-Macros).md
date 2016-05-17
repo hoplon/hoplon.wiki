@@ -18,6 +18,14 @@ Unfortunately, every `div` created in the above example is never garbage collect
 
 # The solution: Template Macros
 
+Hoplon provides 5 macros to dynamically control the DOM through Javelin cells modelled on standard clojure flow controls.
+
+- `loop-tpl`
+- `for-tpl`
+- `if-tpl`
+- `case-tpl`
+- `cond-tpl`
+
 Statically allocated dom conditionals around javelin cells.
 
 DOM objects are conditionally inserted/removed based on the cell values. When objects are removed they are cached for future cell changes.
@@ -56,15 +64,6 @@ Thanks to caching the div is only constructed once! Alternating `pred?` every se
 However the console will only show two lines of output. Additionally construction is lazy, so div's will only be created once they are needed.
 
 Cached objects are stored outside the DOM, even tho these items are not "visible" they may not be garbage-collected.
-
-#### The List
-
-The list of all template macros are as follows. All of these macros with the exception of loop and case are modeled after the standard clojure flow controls, and you may expect the usage and signature to match.
-- `loop-tpl`
-- `for-tpl`
-- `if-tpl`
-- `case-tpl`
-- `cond-tpl`
 
 ## Caveats and Gotchas
 
