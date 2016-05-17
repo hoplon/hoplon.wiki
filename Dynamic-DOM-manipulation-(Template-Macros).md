@@ -1,4 +1,22 @@
-# Template Macros
+So far we have seen composable HTML structures in `defelem` and the ability to interact with JS events and HTML attributes through Javelin cells as a unified interface in `on!` and `do!`.
+
+What we haven't seen is the ability to add and remove HTML elements from the DOM dynamically (only create them and update their attributes).
+
+## The problem
+
+The simplest possible example of adding and removing DOM elements would be alternating between two `div` elements based on the truthiness of a cell value.
+
+```clojure
+(cell= (if red? (div :id "red") (div :id "black"))
+```
+
+This appears to work fine when tested in isolation like this, but in any real application we will quickly see performance problems.
+
+Each time `red?` alternates between `true` and `false` we are building new DOM elements, their associated HTML attributes and also binding event handlers. If this was all that was happening, most applications would not notice much difference between Hoplon and other common DOM manipulation frameworks.
+
+Unfortunately, every `div` created in the above example is never garbage collected, so we have _created a memory leak_. This is a very bad situation for the performance and stability for any application, even a relatively simple SPA.
+
+# The solution: Template Macros
 
 Statically allocated dom conditionals around javelin cells.
 
