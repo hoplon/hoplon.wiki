@@ -2,6 +2,7 @@
 * [Namespaces](#namespaces)
 * [Attribute Inheritance](#attribute-namespaces)
 * [Dragging](#dragging)
+* [Lenses with Javelin RPCs](#lenses-with-javelin-rpcs)
 
 # Cell Printing
 
@@ -104,3 +105,20 @@ The `on` multimethod is useful here.
                       (if @mousedown?
                         (callback ev))))))))
 ```
+
+# Lenses with Javelin RPCs
+
+Lenses can be used with rpc calls to update parts of a cell. In this case, we create a lens that simply concatenates new posts to the existing list of posts. We specify a timestamp and quantity so the server can know which and how many posts to send.
+
+```clj
+(defc posts [])
+
+(defn get-posts-older-than [timestamp qty]
+  (let [new-posts (cell= posts
+                         (partial swap! posts concat))]
+    ;; It doesn't actually matter what new-posts returns. The important bit is swap!
+    ((mkremote 'app.api/get-posts-older-than new-posts error loading)
+     timestamp qty)))
+```
+
+The programmer might then have the app call `get-posts-older-than` when the user scrolls to the bottom of the screen, sending the timestamp of the bottom-most post.
