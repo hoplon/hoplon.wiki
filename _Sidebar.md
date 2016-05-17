@@ -3,7 +3,7 @@
 
 ## API
 
-- [[Defining custom elements with defelem]]
+- [[Composing HTML (defelem)]]
 - [[HTML attributes and event handlers]]
 - [[HLisp]]
 - [[HLisp Comments]]
