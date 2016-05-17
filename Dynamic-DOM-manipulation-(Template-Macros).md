@@ -4,19 +4,21 @@ What we haven't seen is the ability to add and remove HTML elements from the DOM
 
 ## The problem
 
-The simplest possible example of adding and removing DOM elements would be alternating between two `div` elements based on the truthiness of a cell value.
+The simplest possible example of adding and removing DOM elements would be alternating between two elements based on the truthiness of a cell value.
 
 ```clojure
-(cell= (if red? (div :id "red") (div :id "black"))
+(cell= (if red? (div :id "red") (span :id "black"))
 ```
+
+Note that if we were alternating between two `div` elements it would be simpler and more efficient to control the `:id` from a cell: `(div :id (cell= red? "red" "black"))`. In this case however, we also need to alternatively build `div` and `span` elements so simply controlling the `:id` will not be enough.
 
 This appears to work fine when tested in isolation like this, but in any real application we will quickly see performance problems.
 
 Each time `red?` alternates between `true` and `false` we are building new DOM elements, their associated HTML attributes and also binding event handlers. If this was all that was happening, most applications would not notice much difference between Hoplon and other common DOM manipulation frameworks.
 
-Unfortunately, every `div` created in the above example is never garbage collected, so we have _created a memory leak_. This is a very bad situation for the performance and stability for any application, even a relatively simple SPA.
+Unfortunately, every HTML element created in the above example is never garbage collected, so we have _created a memory leak_. This is a very bad situation for the performance and stability for any application, even a relatively simple SPA.
 
-# The solution: Template Macros
+## The solution: Template Macros
 
 Hoplon provides 5 macros to dynamically control the DOM through Javelin cells modelled on standard clojure flow controls.
 
@@ -26,9 +28,57 @@ Hoplon provides 5 macros to dynamically control the DOM through Javelin cells mo
 - `case-tpl`
 - `cond-tpl`
 
-Statically allocated dom conditionals around javelin cells.
+Each of these macros ensures two rules that together avoid the memory leak from the example above:
 
-DOM objects are conditionally inserted/removed based on the cell values. When objects are removed they are cached for future cell changes.
+1. Only the minimum DOM required to match current cell values will be created
+2. DOM elements are only ever created once. They will be reused if needed, never rebuilt.
+
+For example, we replace our above red/black example with `if-tpl`, a template macro designed to mirror the native `if`:
+
+```clojure
+; A
+(defc red? true)
+(if-tpl red? (div :id "red") (span :id "black"))
+; We have `<div id="red"></div>` in the DOM.
+; At this point template rule #1 guarantees that the black span
+; does not exist anywhere in the DOM or in memory as it has not yet been created.
+
+; B
+(reset! red? false)
+; We have `<span id="black"></span>` in the DOM.
+; The if-tpl keeps `<div id="red"></div>` in memory for reuse later but it is not in the visible DOM.
+
+; C
+(reset! red? true)
+; We have `<div id="red"></div>` in the DOM once more.
+; The div visible in the DOM is the same element that was stored by if-tpl in B.
+; The black span has now been moved to memory by the if-tpl for reuse later but it is not in the visible DOM.
+
+; D
+(reset! red? false)
+; At this point both the visible DOM and in-memory invisible HTML elements are identical to B.
+; No additional HTML elements have been created, and never will be, no matter how many times red? is toggled.
+```
+
+### loop-tpl
+
+@todo
+
+### for-tpl
+
+@todo
+
+### if-tpl
+
+@todo
+
+### case-tpl
+
+@todo
+
+### cond-tpl
+
+@todo
 
 #### Template Macros control flow
 
@@ -47,6 +97,9 @@ DOM objects are conditionally inserted/removed based on the cell values. When ob
 
 
 #### They also cache their results
+
+DOM objects are conditionally inserted/removed based on the cell values. When objects are removed they are cached for future cell changes.
+
 When we say "cache", we don't mean that the template will at all be rendered outdated and static. The formula cells within that component will work as expected. Caching simply means that the template won't be rebuilt each time the condition changes.
 
 ```clj
