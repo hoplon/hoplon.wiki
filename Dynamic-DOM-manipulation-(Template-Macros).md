@@ -1,6 +1,6 @@
 So far we have seen composable HTML structures in `defelem` and the ability to interact with JS events and HTML attributes through Javelin cells as a unified interface in `on!` and `do!`.
 
-What we haven't seen is the ability to add and remove HTML elements from the DOM dynamically (only create them and update their attributes).
+What we haven't seen is the ability to add and remove HTML _elements_ from the DOM dynamically (only create them and update their attributes).
 
 ## The problem
 
