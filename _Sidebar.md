@@ -3,7 +3,7 @@
 
 ## API
 
-- [[API Documentation]]
+- [[Defining custom elements with defelem]]
 - [[Attribute Multimethods]]
 - [[HLisp]]
 - [[HLisp Comments]]
