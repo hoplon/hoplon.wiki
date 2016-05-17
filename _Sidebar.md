@@ -4,7 +4,7 @@
 ## API
 
 - [[Composing HTML (defelem)]]
-- [[HTML attributes and event handlers]]
+- [[HTML attributes and JS events (on!, do!)]]
 - [[HLisp]]
 - [[HLisp Comments]]
 - [[Template Macros]]
