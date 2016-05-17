@@ -16,7 +16,7 @@ This appears to work fine when tested in isolation like this, but in any real ap
 
 Each time `red?` alternates between `true` and `false` we are building new DOM elements, their associated HTML attributes and also binding event handlers. If this was all that was happening, most applications would not notice much difference between Hoplon and other common DOM manipulation frameworks.
 
-Unfortunately, every HTML element created in the above example is never garbage collected, so we have _created a memory leak_. This is a very bad situation for the performance and stability for any application, even a relatively simple SPA.
+Unfortunately, because of a limitation in Hoplon/Javelin/JS, every HTML element created in the above example is never garbage collected, so we have _created a memory leak_. This is a very bad situation for the performance and stability for any application, even a relatively simple SPA.
 
 ## The solution: Template Macros
 
