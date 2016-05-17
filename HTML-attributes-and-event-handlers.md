@@ -1,3 +1,9 @@
+In Hoplon HTML attributes and events are both handled through a consistent interface - element attributes.
+
+Before reading this, you should be familiar with how element attributes are handled by `defelem` ([[Defining custom elements with defelem]]).
+
+When passing attributes to `defelem` as keyword/value pairs, the data type of the value determines how that attribute is handled by Hoplon. Under the hood, two different multimethods `on!` and `do!` are used to dispatch functionality.
+
 # The `on!` multimethod
 
 Any **attributes** that have **function values** will be handled by the `on!` multimethod. Hoplon core only implements the default case for this multimethod, which will simply bind the passed function to the jQuery event with the same name as the attribute key.
