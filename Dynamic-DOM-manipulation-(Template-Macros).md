@@ -84,11 +84,30 @@ Create one of two HTML elements based on a predicate.
 
 ### case-tpl
 
-@todo
+Create one HTML element from a list of options.
+
+```clojure
+(defc route :about)
+(case-tpl route
+          :home (div "Hello world!")
+          :about (div "We are a small team of passionate")
+          :contact (div "hello@example.com")
+          (div "four oh four"))
+; <div>We are a small team of passionate</div>
+```
 
 ### cond-tpl
 
-@todo
+Create one HTML element from a list of options using predicates.
+
+```clojure
+(defc random-number 4)
+(cond-tpl (= random-number 4) (div "totally random!")
+          (= random-number 0) (div "something went wrong...")
+          (> random-number 4) (div "balloons")
+          :else "bananas"
+; <div>totally random!</div>
+```
 
 ### loop-tpl
 
