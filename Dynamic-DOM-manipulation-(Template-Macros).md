@@ -111,7 +111,15 @@ Create one HTML element from a list of options using predicates.
 
 ### loop-tpl
 
-@todo
+Identical to `for-tpl` but relying on a special `:bindings` attribute. This is supported in the HTML form of Hoplon (using HTML instead of HLisp) where everything must behave as HTML attributes (keyword/value pairs).
+
+`loop-tpl` largely exists for backwards compatibility/historical reasons and should not be used for new work. We recommend the use of `for-tpl` instead as the syntax is simpler and standardised.
+
+```
+(defc xs ["a" "b" "c"])
+(loop-tpl :bindings [x xs] (div x))
+; <div>a</div><div>b</div><div>c</div>
+```
 
 #### Template Macros control flow
 
