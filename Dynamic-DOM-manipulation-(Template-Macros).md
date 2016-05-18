@@ -64,7 +64,7 @@ The two rules of template macros avoid memory leaks and can dramatically improve
 
 Be aware that this approach is not 100% foolproof as the HTML elements stored by the template for reuse are _never_ garbage collected. In theory it is still possible to put pressure on system memory by dynamically creating and storing large DOM structures, but at least the memory usage is bounded.
 
-You can think of the way that the DOM is stored as a "cache" of sorts, but better than most caches you may have worked with in the past. Any Javelin cells in the element definition will still be "live" even if the element is not visible. This means that when the element is finally restored to the visible DOM it will display the most up-to-date values and _not_ the stale HTML from the moment it was originally removed.
+You can think of the way that the DOM is stored as a "cache" of sorts, but probably quite a bit smarter than most caches you may have worked with in the past. Any Javelin cells in the element definition will still be "live" even if the element is not visible. This means that when the element is finally restored to the visible DOM it will display the most up-to-date values and _not_ the stale HTML from the moment it was originally removed.
 
 ### for-tpl
 
