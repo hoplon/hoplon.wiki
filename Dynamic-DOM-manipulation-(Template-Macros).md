@@ -2,7 +2,7 @@ So far we have seen composable HTML structures in `defelem` and the ability to i
 
 What we haven't seen is the ability to add and remove HTML _elements_ from the DOM dynamically (only create them on page load and update their attributes).
 
-## The problem
+## The problem: memory leaks
 
 The simplest possible example of adding and removing DOM elements would be alternating between two elements based on the truthiness of a cell value.
 
@@ -60,23 +60,37 @@ For example, we replace our above red/black example with `if-tpl`, a template ma
 ; No additional HTML elements have been created, and never will be, no matter how many times red? is toggled.
 ```
 
-### loop-tpl
-
-@todo
-
 ### for-tpl
 
-@todo
+Create a list of HTML elements from a CLJS collection.
+
+```clojure
+(defc xs ["a" "b" "c"])
+(for-tpl [x xs] (div x))
+; <div>a</div><div>b</div><div>c</div>
+```
 
 ### if-tpl
 
-@todo
+Create one of two HTML elements based on a predicate.
+
+```clojure
+(defc t "true")
+(defc f "false")
+(defc ? false)
+(if-tpl ? (div t) (span f))
+; <span>false</span>
+```
 
 ### case-tpl
 
 @todo
 
 ### cond-tpl
+
+@todo
+
+### loop-tpl
 
 @todo
 
