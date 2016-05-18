@@ -28,7 +28,7 @@ Hoplon provides 5 macros to dynamically control the DOM through Javelin cells mo
 - `case-tpl`
 - `cond-tpl`
 
-Each of these macros enforce two rules that together avoid memory leaks and improve performance:
+Each of these macros enforce two rules:
 
 1. Only the minimum DOM required to match current cell values will be created
 2. DOM elements are only ever created once. They will be reused if needed, never rebuilt.
@@ -59,6 +59,12 @@ For example, we replace our above red/black example with `if-tpl`, a template ma
 ; At this point both the visible DOM and in-memory invisible HTML elements are identical to B.
 ; No additional HTML elements have been created, and never will be, no matter how many times red? is toggled.
 ```
+
+The two rules of template macros avoid memory leaks and can dramatically improve performance in complex applications.
+
+Be aware that this approach is not 100% foolproof as the HTML elements stored by the template for reuse are _never_ garbage collected. In theory it is still possible to put pressure on system memory by dynamically creating and storing large DOM structures, but at least the memory usage is bounded.
+
+You can think of the way that the DOM is stored as a "cache" of sorts, but better than most caches you may have worked with in the past. Any Javelin cells in the element definition will still be "live" even if the element is not visible. This means that when the element is finally restored to the visible DOM it will display the most up-to-date values and _not_ the stale HTML from the moment it was originally removed.
 
 ### for-tpl
 
@@ -115,50 +121,12 @@ Identical to `for-tpl` but relying on a special `:bindings` attribute. This is s
 
 `loop-tpl` largely exists for backwards compatibility/historical reasons and should not be used for new work. We recommend the use of `for-tpl` instead as the syntax is simpler and standardised.
 
-```
+```clojure
 (defc xs ["a" "b" "c"])
 (loop-tpl :bindings [x xs] (div x))
 ; <div>a</div><div>b</div><div>c</div>
 ```
 
-#### Template Macros control flow
-
-```clj
-    (def pred? (cell= true))
-
-    (if-tpl pred?
-      (div "hello")
-      (div "world"))
-```
-> ...which renders in the DOM as:
-
-```html
-  <div "hello">
-```
-
-
-#### They also cache their results
-
-DOM objects are conditionally inserted/removed based on the cell values. When objects are removed they are cached for future cell changes.
-
-When we say "cache", we don't mean that the template will at all be rendered outdated and static. The formula cells within that component will work as expected. Caching simply means that the template won't be rebuilt each time the condition changes.
-
-```clj
-    (if-tpl pred?
-      (do (.log js/console "making div 1") (div "one"))
-      (do (.log js/console "making div 2") (div "two")))
-```
-
-Thanks to caching the div is only constructed once! Alternating `pred?` every second will swap div's...
-
-```clj
-    (with-interval 1000 (swap! pred? not))
-```
-
-However the console will only show two lines of output. Additionally construction is lazy, so div's will only be created once they are needed.
-
-Cached objects are stored outside the DOM, even tho these items are not "visible" they may not be garbage-collected.
-
-## Caveats and Gotchas
+## Template macros must be children of elements
 
 As of this writing, template macros must exist as children of elements. See https://github.com/hoplon/hoplon/wiki/Raw-material#loop-tpl-cannot-be-a-child-of-a-custom-component
