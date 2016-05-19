@@ -12,11 +12,32 @@ The simplest possible example of adding and removing DOM elements would be alter
 
 Note that if we were alternating between two `div` elements it would be simpler and more efficient to control the `:id` from a cell: `(div :id (cell= red? "red" "black"))`. In this case however, we also need to alternatively build `div` and `span` elements so simply controlling the `:id` will not be enough.
 
-This appears to work fine when tested in isolation like this, but in any real application we will quickly see performance problems.
+This will work fine, no problem!
 
-Each time `red?` alternates between `true` and `false` we are building new DOM elements, their associated HTML attributes and also binding event handlers. If this was all that was happening, most applications would not notice much difference between Hoplon and other common DOM manipulation frameworks.
+The GC issues come when the clauses create formula cells that refer to cells outside the expression, like this:
 
-Unfortunately, because of a limitation in Hoplon/Javelin/JS, every HTML element created in the above example is never garbage collected, so we have _created a memory leak_. This is a very bad situation for the performance and stability for any application, even a relatively simple SPA.
+```clojure
+(cell=
+  (if red?
+    (div :id "red" :css (cell= {:width (if wide? "100px" "50px")}))
+    (span :id "black" :css (cell= {:width (if wide? "100px" "50px")}))))
+```
+
+The problem here are the `:css (cell= ...)` attributes.
+
+* JavaScript does not provide a weak reference type, so Javelin formulas must contain direct references
+  to the cells they depend on and to the cells that depend on them. This means that formula cells must be 
+  disconnected from the dependency graph manually before they will be garbage collected.
+* When an attribute is bound to a Javelin cell, Hoplon uses `add-watch` to update that attribute on the
+  element whenever the cell updates its value. The watcher callback will close over a reference to the
+  element, thereby preventing the element from being eligible for garbage collection until the watch is
+  removed (which must be done manually).
+
+So the memory leak is caused by the following:
+
+* Creating a formula cell that refers to `wide?`, which is presumably not going to be eligible for GC.
+* Binding that formula cell to the `:css` attribute of the element which creates a watch that closes over the element.
+* Every time the predicate changes new elements, formula cells, and watches are created, and will not be eligible for GC until `wide?` is.
 
 ## The solution: Template Macros
 
