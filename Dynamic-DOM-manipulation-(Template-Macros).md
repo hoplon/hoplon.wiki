@@ -7,7 +7,9 @@ What we haven't seen is the ability to add and remove HTML _elements_ from the D
 The simplest possible example of adding and removing DOM elements would be alternating between two elements based on the truthiness of a cell value.
 
 ```clojure
-(cell= (if red? (div :id "red") (span :id "black"))
+(def red?  (cell true))
+
+(cell= (if red? (div :id "red") (span :id "black")))
 ```
 
 Note that if we were alternating between two `div` elements it would be simpler and more efficient to control the `:id` from a cell: `(div :id (cell= red? "red" "black"))`. In this case however, we also need to alternatively build `div` and `span` elements so simply controlling the `:id` will not be enough.
@@ -17,6 +19,9 @@ This will work fine, no problem!
 The GC issues come when the clauses create formula cells that refer to cells outside the expression, like this:
 
 ```clojure
+(def red?  (cell true))
+(def wide? (cell true))
+
 (cell=
   (if red?
     (div :id "red" :css (cell= {:width (if wide? "100px" "50px")}))
@@ -129,10 +134,10 @@ Create one HTML element from a list of options using predicates.
 
 ```clojure
 (defc random-number 4)
-(cond-tpl (= random-number 4) (div "totally random!")
-          (= random-number 0) (div "something went wrong...")
-          (> random-number 4) (div "balloons")
-          :else "bananas"
+(cond-tpl (cell= (= random-number 4)) (div "totally random!")
+          (cell= (= random-number 0)) (div "something went wrong...")
+          (cell= (> random-number 4)) (div "balloons")
+          :else "bananas")
 ; <div>totally random!</div>
 ```
 
