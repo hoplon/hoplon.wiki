@@ -30,8 +30,8 @@ The problem here are the `:css (cell= ...)` attributes.
   disconnected from the dependency graph manually before they will be garbage collected.
 * When an attribute is bound to a Javelin cell, Hoplon uses `add-watch` to update that attribute on the
   element whenever the cell updates its value. The watcher callback will close over a reference to the
-  element, thereby preventing the element from being eligible for garbage collection until the watch is
-  removed (which must be done manually).
+  element, thereby preventing the element from being eligible for garbage collection until either the watch
+  is removed (which must be done manually), or the formula cell is garbage collected itself.
 
 So the memory leak is caused by the following:
 
