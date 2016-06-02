@@ -1,6 +1,7 @@
 In Hoplon HTML attributes and events are both handled through a consistent interface - element attributes.
 
-Before reading this, you should be familiar with how element attributes are handled by `defelem` ([[Composing HTML (defelem)]]).
+Before reading this, you should be familiar with how element attributes are handled by `defelem`.
+[[Composing HTML (defelem)]])
 
 When passing attributes to `defelem` as keyword/value pairs, the data type of the value determines how that attribute is handled by Hoplon. Under the hood, two different multimethods `on!` and `do!` are used to dispatch functionality.
 
