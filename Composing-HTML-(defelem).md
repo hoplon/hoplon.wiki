@@ -102,7 +102,7 @@ e.g.
 ; <div class="super-class"><span>foo</span><span>bar</span></div>
 ```
 
-Similar to how `attributes` accepts a hash map, we can choose to past in a seq of elements if we'd like:
+Similar to how `attributes` accepts a hash map, we can choose to pass in a seq of elements if we'd like:
 
 ```clojure
 (defelem my-div [_ children] (div children))
