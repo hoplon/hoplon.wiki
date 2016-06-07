@@ -22,6 +22,7 @@
 
 ## Hoplon with...
 
+- [[Hoplon with Datascript]]
 - [[Hoplon with Polymer]]
 
 # Castra
