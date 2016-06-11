@@ -48,3 +48,6 @@ Instead, for the time being, you will have to wrap the loop-tpl in a containing 
       (div item))))
 ```
 
+# Tips & Other Brain Dumps
+
+This may be obvious to some but, I just discovered that the `:disabled` attribute works for `rel` elements too. So you can use a cell to toggle css stylesheets, in the same fashion you can use `:toggle` to show/hide elements.
