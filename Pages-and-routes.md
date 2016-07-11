@@ -91,7 +91,9 @@ https://github.com/gf3/secretary
 
 It is definitely worth reading Secretary's documentation on Github but essentially we can update a group of related cells based on the current route. Secretary supports both path and GET param style strings.
 
-For example (using the `cuerdas` and `url` libraries as well), we can build some cells to help us create a paginated home page based on a URL like `http://example.com/#/home?page=1`:
+For example (using the `cuerdas` and `url` libraries as well), we can build some cells to help us create a paginated home page based on a URL like `http://example.com/#/home?page=1`.
+
+We can add some utility functions in an `app.route` namespace:
 
 ````clojure
 (ns app.route
@@ -99,6 +101,9 @@ For example (using the `cuerdas` and `url` libraries as well), we can build some
             [javelin.core :as j]
             [hoplon.core :as h]
             [cuerdas.core]
+            [cemerick.url]
+            [secretary.core]
+
 (def r (h/route-cell))
 
 (j/cell= (->
@@ -126,6 +131,31 @@ For example (using the `cuerdas` and `url` libraries as well), we can build some
    (set-route! (generate-route path query))))
 ````
 
+Now, on our home page:
+
+````clojure
+(page "index.html"
+  (:require [app.route]
+            [secretary.core :refer-macros [defroute]]))
+
+(def route (cell :home))
+(def page (cell 1))
+(defroute "/home" [query-params] (dosync (reset! route :home)
+                                         (reset! page (:page query-params)))
+
+(html
+  
+  (if-tpl (cell= (= route :home))
+          (div
+            :id pager
+
+            (map (fn [i] (div :click #(app.route/set-route! ["home"] {:page %})) [1 2 3])
+
+            (case-tpl page
+                      1 (div "page one!")
+                      2 (div "page two!")
+                      3 (div "page three!")))))
+```
 
 ### Benefits of routes
 
