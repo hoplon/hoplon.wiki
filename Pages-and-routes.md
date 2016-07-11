@@ -83,7 +83,7 @@ Navigating to any URL fragment will update the route cell, and cause the DOM to 
 
 Note that in the above example, as the `nav` element is the same on every "page" we rendered it *outside* the `case-tpl`. This is the main advantage of the route being implemented as a cell - we are free to only update the parts of the rendered DOM that make sense to, while still leveraging existing abstractions.
 
-### Advanced routing with secretary
+### Advanced routing with Secretary
 
 Secretary is a routing library for ClojureScript that works by interpreting strings passed to its `dispatch!` function.
 
