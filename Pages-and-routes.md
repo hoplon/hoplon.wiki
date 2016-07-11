@@ -85,8 +85,14 @@ Note that in the above example, as the `nav` element is the same on every "page"
 
 ### Benefits of routes
 
-Routes are just Javelin cells and so can be used everywhere that a cell can be.
+Routes are just Javelin cells and so can be used everywhere that a cell can be, allowing for much more granular control over the application behaviour.
+
+Reflowing the DOM in response to a route change will generally be much faster than a round trip to the server for a new page, even for static HTML.
+
+Certain application behaviour is only possible with route based navigation where the page never reloads, such as loading animations or other transitions.
 
 ### Drawbacks of routes
 
-Navigation has to be controlled
+Navigation has to be controlled through application logic, which can be more complicated to engineer than pages.
+
+Because routing generally relies on templates (or `:toggle`) it can result in higher memory usage over time as the DOM elements rendered by templates are not garbage collected.
