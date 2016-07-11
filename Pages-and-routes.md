@@ -67,9 +67,26 @@ You may be used to frameworks where a "route" always defines everything output t
 
 Routes can simulate navigation through the use of template macros.
 
-The simplest possible example is a "two page" application with routes "#home" and "#about":
+The simplest possible example is a "two page" application with routes "#home" and "#contact":
 
 ````clojure
-(def route (route-cell))
-(html (body (if-tpl 
+(page "index.html")
 
+(def route (route-cell))
+(html (body (nav (a :href "/#home" "Home") (a :href "/#contact" "Contact us"))
+            (case-tpl route
+                      "#home" (div "Welcome home")
+                      "#contact" (div "Email us"))))
+````
+
+Navigating to any URL fragment will update the route cell, and cause the DOM to update appropriately.
+
+Note that in the above example, as the `nav` element is the same on every "page" we rendered it *outside* the `case-tpl`. This is the main advantage of the route being implemented as a cell - we are free to only update the parts of the rendered DOM that make sense to, while still leveraging existing abstractions.
+
+### Benefits of routes
+
+Routes are just Javelin cells and so can be used everywhere that a cell can be.
+
+### Drawbacks of routes
+
+Navigation has to be controlled
