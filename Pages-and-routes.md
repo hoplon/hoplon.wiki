@@ -149,12 +149,12 @@ Now, on our home page:
           (div
             :id pager
 
-            (map (fn [i] (div :click #(app.route/set-route! ["home"] {:page %})) [1 2 3])
+            (map (fn [i] (div (str "page " i) :click #(app.route/set-route! ["home"] {:page i})) [1 2 3])
 
             (case-tpl page
-                      1 (div "page one!")
-                      2 (div "page two!")
-                      3 (div "page three!")))))
+                      1 (div "page 1!")
+                      2 (div "page 2!")
+                      3 (div "page 3!")))))
 ```
 
 ### Benefits of routes
