@@ -143,18 +143,24 @@ Now, on our home page:
 (defroute "/home" [query-params] (dosync (reset! route :home)
                                          (reset! page (:page query-params)))
 
+(defroute "/contact" [] (reset! route :contact))
+
 (html
   
-  (if-tpl (cell= (= route :home))
-          (div
-            :id pager
+  (case-tpl route
+            :home (div
+                    :id pager
 
-            (map (fn [i] (div (str "page " i) :click #(app.route/set-route! ["home"] {:page i})) [1 2 3])
+                    (map (fn [i] (div (str "page " i) 
+                                      :click #(app.route/set-route! ["home"] {:page i}))
+                         [1 2 3])
 
-            (case-tpl page
-                      1 (div "page 1!")
-                      2 (div "page 2!")
-                      3 (div "page 3!")))))
+                    (case-tpl page
+                              1 (div "page 1!")
+                              2 (div "page 2!")
+                              3 (div "page 3!")))))
+
+            :contact (div "Email us!")
 ```
 
 ### Benefits of routes
