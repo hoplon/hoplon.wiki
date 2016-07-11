@@ -38,3 +38,38 @@ Many people prefer to use regular `.cljs` files as this generally has better IDE
 
 (defn hello-world [] (h/div "Hello world!"))
 ````
+
+Note that the `page` macro itself is optional as well and is only provided for convenience. The above can be replaced with:
+
+@todo
+
+### Benefits of pages
+
+Pages are very simple to setup through the use of a single macro.
+
+URL navigation is as simple as any other collection of static `.html` files.
+
+It is possible to start calling Hoplon and Javelin functions without juggling namespaces, making it easy to get started with Hoplon.
+
+The browser memory for each page is automatically isolated, so there is no chance of accidentally forgetting to cleanup DOM elements upon navigation.
+
+### Drawbacks of pages
+
+The Boot task for Hoplon will compile all the pages it knows about on every compilation, which can become time consuming if the application is being recompiled often and there are many pages.
+
+As with all static pages, navigating to a new page requires a page reload.
+
+## Routes
+
+Hoplon provides a `route-cell` function that returns a Javelin cell that responds to the URL hash. You can think of this as a function cell that watches everything after and including the `#` in the URL.
+
+You may be used to frameworks where a "route" always defines everything output to the browser window. As Hoplon has the concept of both "pages" and "routes", it is possible to combine both to achieve navigation and dynamic page structures.
+
+Routes can simulate navigation through the use of template macros.
+
+The simplest possible example is a "two page" application with routes "#home" and "#about":
+
+````clojure
+(def route (route-cell))
+(html (body (if-tpl 
+
