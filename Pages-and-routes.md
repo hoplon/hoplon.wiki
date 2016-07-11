@@ -36,7 +36,7 @@ Many people prefer to use regular `.cljs` files as this generally has better IDE
 (ns app.dom
   (:require [hoplon.core :as h]))
 
-(defn hello-world [] (h/div "Hello world!"))
+(h/defelem hello-world [] (h/div "Hello world!"))
 ````
 
 Note that the `page` macro itself is optional as well and is only provided for convenience. The above can be replaced with:
