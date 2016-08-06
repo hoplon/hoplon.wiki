@@ -21,10 +21,8 @@ If you need help or have questions along the way, don't hesitate to join our
 
 Everything works best on OS X and Linux because these are the most popular OSes
 in the [Boot] community, and Hoplon is built atop Boot. Linux in a VM is the
-next best thing. If you must use Windows, you should know that it's
-theoretically possible and that others have succeeded, but that you're likely
-to run into undocumented issues. In that case, consult with our [[community]]
-and we'll do our best to help you.
+next best thing. You can also use Windows 10 for development, with some minor
+additional configuration. (See [Running on Windows](https://github.com/boot-clj/boot/wiki/Running-on-Windows).)
 
 ### Editor
 
