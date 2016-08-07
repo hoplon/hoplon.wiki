@@ -14,7 +14,7 @@ The first thing to note in the [build.boot file](https://github.com/hoplon/demos
       :init 'strap/jetty-init)
 ```
 
-The documentation for sente is pretty clear, but there is one point which could use a bit of clarity.
+The documentation for sente is pretty clear, but there is one point which could use a bit more clarity.
 Sente provides a lot of flexibility as to how to identify the target of a server-side push. In the ws-simple
 [handler file](https://github.com/hoplon/demos/blob/master/ws-simple/src/app/handler.clj) we take the simple
 way out and use the client id which is included in messages from the client. To this end we have a function
