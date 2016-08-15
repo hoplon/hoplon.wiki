@@ -1,6 +1,8 @@
 Need server-side push? [Senta](https://github.com/ptaoussanis/sente) 
 supports web sockets with an async channel-based api in place of Castra. The 
-[ws-simple demo](https://github.com/hoplon/demos/tree/master/ws-simple) shows how it is done. 
+[ws-simple](https://github.com/hoplon/demos/tree/master/ws-simple) and
+[ws-contacts](https://github.com/hoplon/demos/tree/master/ws-contacts) 
+demos show how it is done. 
 We will cover two critical points below.
 
 The first thing to note in the [build.boot file](https://github.com/hoplon/demos/blob/master/ws-simple/build.boot) is that we are using [http-kit](https://github.com/http-kit/http-kit) in place of ring, as ring does not support web sockets. This is practically a drop-in replacement. Making it even easier, boot-http directly supports http-kit:
