@@ -1,4 +1,4 @@
-Need server-side push? [Senta](https://github.com/ptaoussanis/sente) 
+Need server-side push? [Sente](https://github.com/ptaoussanis/sente) 
 supports web sockets with an async channel-based api in place of Castra. The 
 [ws-simple](https://github.com/hoplon/demos/tree/master/ws-simple) and
 [ws-contacts](https://github.com/hoplon/demos/tree/master/ws-contacts) 
