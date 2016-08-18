@@ -33,3 +33,5 @@ We then pass this function to sente when creating the channel socket:
 ```
 (sente/make-channel-socket! sente-web-server-adapter {:user-id-fn mkuid})
 ```
+
+See also [Clojure Tiples](https://github.com/tiples).
