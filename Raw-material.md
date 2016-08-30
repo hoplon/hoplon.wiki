@@ -29,7 +29,7 @@ e.g.
 `loop-tpl` is the way by which hoplon manages a dynamic list of children in a DOM node, adding and removing children from the node as the cell changes. If the parent is a custom element, which will not "exist" on the dom, it cannot be added to or removed from.
 
 ```clj
-(defelem custom-component
+(defelem custom-element
   [_ children]
   (div children))
 
