@@ -40,6 +40,10 @@ Here is a sample boot task to build a WAR file in the "target" directory:
 
 Install Heroku CLI deploy: https://github.com/heroku/heroku-cli-deploy
 
+```bash
+heroku plugins:install heroku-cli-deploy
+```
+
 Then deploy your app:
 
 ```bash
