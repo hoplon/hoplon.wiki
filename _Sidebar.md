@@ -14,6 +14,7 @@
 ## Meta
 
 - [[Get Started]]
+- [[Editors]]
 - [[For Emacs users]]
 - [[Cookbook]]
 - [[Raw material]]
