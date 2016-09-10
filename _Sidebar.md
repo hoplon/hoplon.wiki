@@ -14,6 +14,7 @@
 ## Meta
 
 - [[Get Started]]
+- [[Serving Hoplon]]
 - [[Editors]]
 - [[For Emacs users]]
 - [[Cookbook]]
