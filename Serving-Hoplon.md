@@ -48,6 +48,11 @@ heroku deploy:war <path_to_war_file> --app <app_name>
 heroku deploy:war ./target/project.war --app sleepy-meadow-81798
 ```
 
+References:
+[hoplon-castra-template](
+https://github.com/tailrecursion/hoplon-castra-template/tree/e7a32bc3aaf5359f95f2b4e001c2767f050fd1c7/src/leiningen/new/hoplon_castra)
+
+
 ## Docker
 
 ## Firebase Hosting
