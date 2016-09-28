@@ -17,7 +17,6 @@ jQuery lower-cases all attribute names, even SVG ones like viewBox. Since SVG at
 
 Background: HTML5 documents use case-insensitive attribute names, and some DOM implementations choose to lower-case attribute names. jQuery does this as well. However, any DOM implementation that lower-cases attribute names will NOT do this for elements in SVG documents, because they are case sensitive. Sadly, jQuery doesn't respect this, and continues to lower-case attribute names even on elements in SVG documents.
 
-e.g.
 ```clj
 (defmethod do! :viewBox
 	[elem _ value]
