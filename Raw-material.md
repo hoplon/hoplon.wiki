@@ -11,9 +11,11 @@ See more here: https://gist.github.com/ds300/e999180e504c81bae0f3
 
 # Known Issues and Workarounds
 
-## SVG `viewBox` and Other Case Sensitive Attributes
+## SVG documents have case sensitive attributes like 'viewBox'
 
-Due to the way jQuery deals with adding and removing classes to DOM Elements, class names are converted to lower case. In the event of attributes that are case sensitive like `viewBox` in SVGs, you must override the `do!` multimethod.
+jQuery lower-cases all attribute names, even SVG ones like viewBox. Since SVG attributes are case-sensitive, this causes problems. As a workaround, you can override the `do!` multimethod as shown below.
+
+Background: HTML5 documents use case-insensitive attribute names, and some DOM implementations choose to lower-case attribute names. jQuery does this as well. However, any DOM implementation that lower-cases attribute names will NOT do this for elements in SVG documents, because they are case sensitive. Sadly, jQuery doesn't respect this, and continues to lower-case attribute names even on elements in SVG documents.
 
 e.g.
 ```clj
