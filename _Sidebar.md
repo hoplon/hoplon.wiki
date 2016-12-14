@@ -31,6 +31,7 @@
 - [[Hoplon with Polymer]]
 - [[Hoplon with Semantic UI]]
 - [[Hoplon with Sente]]
+- [[Hoplon with SVG]]
 
 # Castra
 
