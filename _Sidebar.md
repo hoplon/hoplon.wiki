@@ -19,6 +19,7 @@
 - [[Editors]]
 - [[For Emacs users]]
 - [[Cookbook]]
+- [[Libs for Full Stack Hoplon Web Apps]]
 - [[Raw material]]
 - [[How is a hl file different?]]
 - [[Packaging]]
