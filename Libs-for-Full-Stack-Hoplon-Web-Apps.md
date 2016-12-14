@@ -8,10 +8,14 @@ Please contribute! I've started this page so others can contribute references to
 
 ## Environments
 
+## Layout/Styling
+
 ## Roles
 
 ## Forms
 
 ## Form Validation
+
+## Visualization
 
 **Add more categories, if you have them!**
