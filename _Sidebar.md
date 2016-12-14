@@ -3,6 +3,7 @@
 
 ## API
 
+- [[Attribute Providers]]
 - [[Composing HTML (defelem)]]
 - [[HTML attributes and JS events (on!, do!)]]
 - [[Dynamic DOM manipulation aka Template Macros]]
