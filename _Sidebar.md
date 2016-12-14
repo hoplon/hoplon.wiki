@@ -26,9 +26,10 @@
 
 ## Hoplon with...
 
+- [[Hoplon with CSS Libs]]
 - [[Hoplon with Datascript]]
 - [[Hoplon with Polymer]]
-- [[Hoplon with CSS Libs]]
+- [[Hoplon with Semantic UI]]
 - [[Hoplon with Sente]]
 
 # Castra
