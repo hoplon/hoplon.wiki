@@ -24,10 +24,12 @@
     * [Component libraries](#component-libraries)
     * [`defelem` convenience macro](#defelem-convenience-macro)
 * [Cells](#cells)
-* [Remotes](#remotes)
-* [Appendix A: Comparison of Components and Cells to React](#appendix-a-comparison-of-components-and-cells-to-react)
-* [Appendix B: CQRS](#appendix-b-cqrs)
-* [FAQ](#faq)
+* TODO [Components continued]()
+  * TODO [do! and on! multimethods]()
+* TODO [Remotes](#remotes)
+* TODO [Appendix A: Comparison of Components and Cells to React](#appendix-a-comparison-of-components-and-cells-to-react)
+* TODO [Appendix B: CQRS](#appendix-b-cqrs)
+* TODO [FAQ](#faq)
 * [Glossary of terms, functions, macros, acronyms](#glossary-of-terms-functions-macros-acronyms)
 
 # Introduction
@@ -411,6 +413,99 @@ Like other macros defined in the `hoplon.core` Clojure namespace, it is usable
 without qualification in `.cljs.hl` files.
 
 # Cells
+
+By themselves, [components](#Components) can only describe the way a part of the
+page should look at any one time. To manage the way the page should look and
+behave over time, in response to events, Hoplon introduces *cells*.
+
+Cells are provided by the [hoplon/javelin][hj] library and are usable in any
+ClojureScript project. Cells are similar to the cells in spreadsheets, in that
+they automatically and consistently propagate data dependency changes.
+
+In Hoplon, cells are "wired" to components to create behaviors and workflows in
+response to events.
+
+The most important functions in Javelin are `cell` and `formula`. The most
+important macros are `cell=` and `dosync`.
+
+## Input cells
+
+The `javelin.core/cell` function is used to create new "input" cells. Input
+cells can do everything ClojureScript's native atoms can do. In addition, they
+can contribute to the value of *formula cells*.
+
+```
+; Create a cell named x with an initial value of 0
+(def x (cell 0)) 
+
+; Increment the value of x
+(swap! x inc)
+
+; Set the value of x to 0
+(reset! x 0)
+
+; Print the new value of x every time it changes
+(add-watch x :log (fn [_ _ _ v] (.log js/console v)))
+```
+
+Input cells are used to "collect" the values of events coming from the user or
+server, such as clicks, key presses, or updates. In the callback functions that
+these events trigger, new values are saved to one or more input cells with
+`swap!` or `reset!`.
+
+### Input cell counter example
+
+In the following example .cljs.hl file, the `counter` cell is incremented, and
+its value printed to the JavaScript console, every time the button is clicked:
+
+```
+(page "index.html")
+
+(def counter (cell 0))
+
+(add-watch counter :log (fn [_ _ _ v] (.log js/console v)))
+
+(html
+  (head (title "Counter Example"))
+  (body
+    (button :click #(swap! counter inc) "Increment!")))
+```
+
+> Hoplon HTML constructor functions can take any jQuery event keyword and a
+> callback as an attribute name/value pair. We leverage this in the above
+> example to attach an anonymous callback that swaps `counter` every time the
+> button's `:click` event is fired.
+
+## Formula cells
+
+Formula cells are like input cells and atoms in that they contain values. Unlike
+input cells and atoms, their values cannot be directly modified with a call to
+`swap!` or `reset!`.
+
+Instead, the value of a formula cell is given by the **continuous application of
+a function to other cells**. That is, a formula cell's value is the return value
+of a function that's applied whenever its arguments change.
+
+### Formula cell counter example
+
+Here, we augment the counter example by adding a new formula cell, `even`. Even
+contains `true` or `false`, depending on whether or not `counter` is even:
+
+```
+(page "index.html")
+
+(def counter (cell 0))
+
+(def even ((formula even?) counter))
+
+(add-watch counter (fn [_ _ _ v] (.log js/console v)))
+(add-watch even (fn [_ _ _ v] (.log js/console v)))
+
+(html
+  (head (title "Counter Example"))
+  (body
+    (button :click #(swap! counter inc) "Increment!")))
+```
 
 # Remotes
 
