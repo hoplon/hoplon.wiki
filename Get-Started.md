@@ -58,7 +58,7 @@ scaffolds an application with a server component.
 For this tutorial, we'll start with the client-side-only `hoplon-template` by
 issuing the following command:
 
-    boot -d seancorfield/boot-new new -t hoplon -n address-book
+    boot -d boot/new new -t hoplon -n address-book
 
 > Boot's `-d` option is a quick way to supply a dependency.  In this case, we're specifying a dependency on [seancorfield/boot-new], a library that provides a Boot task, `new`.  `new` creates projects from templates.
 
