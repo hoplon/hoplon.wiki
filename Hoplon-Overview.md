@@ -420,7 +420,7 @@ without qualification in `.cljs.hl` files.
 By themselves, [components](#Components) are *static*. That is, they don't
 change in response to events from the user or server. Without reactivity,
 components described with HLisp offer few benefits over regular markup
-such as that in HTML files.
+such as that found in HTML files.
 
 **Cells** provide a way to model changes in data in a SPA in response to events.
 Cells can be *wired* to components, and so can be used to dynamically modify the
@@ -433,33 +433,29 @@ Cells are:
 * the way interactivity and reactivity in Hoplon applications are modeled
 * not tied to the other parts of Hoplon; can be used in any ClojureScript project
 
-This section will not be a comprehensive explanation of Javelin. Instead, we
-will introduce Javelin cells and then focus mostly on the relationship between
-cells and components in a Hoplon SPA. For a thorough introduction to Javelin you
-can check out the [Javelin README][hj].
+This section will not be a comprehensive explanation of the Javelin library.
+Instead, we will introduce Javelin cells and then focus mostly on the
+relationship between cells and components in a Hoplon SPA. For a thorough
+introduction to Javelin you can check out the [Javelin README][hj].
 
 ## Cells crash course
 
-### Input cells
+### Including Javelin functions and macros
 
-The `javelin.core/cell` function is used to create new "input" cells.
-
-The `cell` function and other Javelin functions and macros are referred
-automatically into sources with the `.cljs.hl` extension in Boot-based
-Hoplon projects. In a regular `.cljs` file, you can include Javelin using
-something like this:
+Javelin functions and macros are referred automatically into sources with the
+`.cljs.hl` extension in Boot-based Hoplon projects. In a regular `.cljs` file,
+you can include Javelin using something like this:
 
 ``` clojurescript
 (ns your-ns
   (:require [javelin.core :refer [cell] :refer-macros [cell=]]))
 ```
 
+### Input cells
 
+The `javelin.core/cell` function is used to create new "input" cells.
 
-Input
-cells can do everything ClojureScript's native atoms can do. In addition, they
-can contribute to the value of *formula cells*.
-
+Input cells can do everything ClojureScript's native atoms can do:
 ```
 ; Create a cell named x with an initial value of 0
 (def x (cell 0)) 
@@ -474,10 +470,22 @@ can contribute to the value of *formula cells*.
 (add-watch x :log (fn [_ _ _ v] (.log js/console v)))
 ```
 
+In addition, they can contribute to the value of *formula cells*, which we'll
+get into shortly.
+
 Input cells are used to "collect" the values of events coming from the user or
-server, such as clicks, key presses, or updates. In the callback functions that
-these events trigger, new values are saved to one or more input cells with
-`swap!` or `reset!`.
+server, such as clicks, key presses, or updates.
+
+In the callback functions for events, new values are saved to one or more input
+cells with `swap!` or `reset!`.
+
+Putting the value associated with an event into a cell in response to an event
+is an alternative to calling more functions or firing more events. **Cells
+provide a level of indirection** that promotes a value-oriented — not
+event-oriented — way of modeling an application's behavior.
+
+The use of cells to model behavior is the primary means by which Hoplon
+applications mitigate [callback hell][callback-hell].
 
 ### Input cell counter example
 
@@ -532,6 +540,8 @@ contains `true` or `false`, depending on whether or not `counter` is even:
   (body
     (button :click #(swap! counter inc) "Increment!")))
 ```
+
+### BEGIN WIP
 
 By themselves, [components](#Components) can only describe the way a part of the
 page should look at any one time. To manage the way the page should look and
@@ -651,26 +661,27 @@ contains `true` or `false`, depending on whether or not `counter` is even:
 | SPA | "Single-page Application", a browser-based application such as GMail that leverages the web browser as a rich client instead of as a hyperlinked document viewer.  Popular alternative to desktop apps since around when XMLHttpRequest/Ajax techniques entered the mainstream in 2007.  Hoplon was built specifically to build SPAs.|
 | task | Or [Boot task](https://github.com/boot-clj/boot/wiki/Tasks), adds some capability to a boot-based project.  Tasks can be consumed as Clojure libraries, or tasks can be written and used in a single project's `build.boot` file.  The Hoplon "compiler" that converts `.cljs.hl` files to `.cljs` files is implemented and distributed as a Clojure library containing a boot task, the `hoplon` task.|
 
-[bootclj]:     http://boot-clj.com/
-[castra]:      https://github.com/hoplon/castra
-[clj]:         http://clojure.org/
-[cljs]:        http://clojurescript.org/
-[clojars]:     https://clojars.org/
-[closure]:     https://developers.google.com/closure/compiler/
-[domnode]:     https://developer.mozilla.org/en-US/docs/Web/API/Node
-[fp]:          https://en.wikipedia.org/wiki/Functional_programming
-[hh]:          https://github.com/hoplon/hoplon
-[hj]:          https://github.com/hoplon/javelin
-[hlisp]:       https://github.com/hoplon/hoplon/blob/master/Design.md
-[hof]:         https://en.wikipedia.org/wiki/Higher-order_function
-[hoplon.corec]:https://github.com/hoplon/hoplon/blob/master/src/hoplon/core.clj
-[hoplon.core]: https://github.com/hoplon/hoplon/blob/master/src/hoplon/core.cljs
-[hoplon.io]:   http://hoplon.io/
-[hoplon-lein]: https://yogthos.net/posts/2016-06-06-WorkingWithHoplon.html
-[hoplon.svg]:  https://github.com/hoplon/hoplon/blob/master/src/hoplon/svg.cljs
-[lein]:        https://github.com/technomancy/leiningen
-[mvn]:         https://maven.apache.org/
-[perun]:       https://github.com/hashobject/perun
-[phantomjs]:   http://phantomjs.org/
-[seo]:         https://en.wikipedia.org/wiki/Search_engine_optimization
-[spa]:         https://en.wikipedia.org/wiki/Single-page_application
+[bootclj]:       http://boot-clj.com/
+[castra]:        https://github.com/hoplon/castra
+[clj]:           http://clojure.org/
+[cljs]:          http://clojurescript.org/
+[clojars]:       https://clojars.org/
+[closure]:       https://developers.google.com/closure/compiler/
+[domnode]:       https://developer.mozilla.org/en-US/docs/Web/API/Node
+[fp]:            https://en.wikipedia.org/wiki/Functional_programming
+[hh]:            https://github.com/hoplon/hoplon
+[hj]:            https://github.com/hoplon/javelin
+[hlisp]:         https://github.com/hoplon/hoplon/blob/master/Design.md
+[hof]:           https://en.wikipedia.org/wiki/Higher-order_function
+[hoplon.corec]:  https://github.com/hoplon/hoplon/blob/master/src/hoplon/core.clj
+[hoplon.core]:   https://github.com/hoplon/hoplon/blob/master/src/hoplon/core.cljs
+[hoplon.io]:     http://hoplon.io/
+[hoplon-lein]:   https://yogthos.net/posts/2016-06-06-WorkingWithHoplon.html
+[hoplon.svg]:    https://github.com/hoplon/hoplon/blob/master/src/hoplon/svg.cljs
+[lein]:          https://github.com/technomancy/leiningen
+[mvn]:           https://maven.apache.org/
+[perun]:         https://github.com/hashobject/perun
+[phantomjs]:     http://phantomjs.org/
+[seo]:           https://en.wikipedia.org/wiki/Search_engine_optimization
+[spa]:           https://en.wikipedia.org/wiki/Single-page_application
+[callback-hell]: http://callbackhell.com/
