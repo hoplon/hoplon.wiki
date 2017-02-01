@@ -41,4 +41,5 @@
 # Resources
 
 - [[Brew Incubator Projects]]
+- [[Snippets]]
 - [[Links]]
