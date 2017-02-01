@@ -419,8 +419,8 @@ without qualification in `.cljs.hl` files.
 
 By themselves, [components](#Components) are *static*. That is, they don't
 change in response to events from the user or server. Without reactivity,
-components described with HLisp offer few benefits over regular markup
-such as that found in HTML files.
+components described with HLisp offer no benefit over regular markup such as
+that found in HTML files.
 
 **Cells** provide a way to model changes in data in a SPA in response to events.
 Cells can be *wired* to components, and so can be used to dynamically modify the
@@ -428,6 +428,7 @@ attributes or children associated with a component.
 
 Cells are:
 
+* reference types like atoms
 * provided by the [hoplon/javelin][hj] library
 * similar to the cells in spreadsheets; automatically and consistently propagate data dependency changes
 * the way interactivity and reactivity in Hoplon applications are modeled
@@ -456,7 +457,7 @@ you can include Javelin using something like this:
 The `javelin.core/cell` function is used to create new "input" cells.
 
 Input cells can do everything ClojureScript's native atoms can do:
-```
+``` clojurescript
 ; Create a cell named x with an initial value of 0
 (def x (cell 0)) 
 
@@ -470,19 +471,23 @@ Input cells can do everything ClojureScript's native atoms can do:
 (add-watch x :log (fn [_ _ _ v] (.log js/console v)))
 ```
 
-In addition, they can contribute to the value of *formula cells*, which we'll
-get into shortly.
+In addition, input cells can contribute to the value of *formula cells*, which
+we'll get into shortly.
 
-Input cells are used to "collect" the values of events coming from the user or
-server, such as clicks, key presses, or updates.
+In practice, input cells are used to "collect" the values of events coming from
+the user or server, such as clicks, key presses, or updates.
 
 In the callback functions for events, new values are saved to one or more input
 cells with `swap!` or `reset!`.
 
-Putting the value associated with an event into a cell in response to an event
-is an alternative to calling more functions or firing more events. **Cells
-provide a level of indirection** that promotes a value-oriented — not
-event-oriented — way of modeling an application's behavior.
+The practice of putting the value associated with an event into a cell in
+response to an event is an alternative to calling more functions or firing more
+events. **Cells provide an important level of indirection** that promotes a
+value-oriented — not event-oriented — way of modeling an application's behavior.
+
+Instead of an application's behavior being defined directly by the order in
+which events are fired, the behavior instead depends directly on values
+contained in cells.
 
 The use of cells to model behavior is the primary means by which Hoplon
 applications mitigate [callback hell][callback-hell].
@@ -492,7 +497,7 @@ applications mitigate [callback hell][callback-hell].
 In the following example .cljs.hl file, the `counter` cell is incremented, and
 its value printed to the JavaScript console every time the button is clicked:
 
-```
+``` clojurescript
 (page "index.html")
 
 (def counter (cell 0))
@@ -510,6 +515,10 @@ its value printed to the JavaScript console every time the button is clicked:
 > example to attach an anonymous callback that swaps `counter` every time the
 > button's `:click` event is fired.
 
+In this most simple example, `cell` could be substituted for `atom` and the
+behavior would be identical. To really take advantage of cells, we must
+introduce formula cells.
+
 ## Formula cells
 
 Formula cells are like input cells and atoms in that they contain values. Unlike
@@ -520,12 +529,22 @@ Instead, the value of a formula cell is given by the **continuous application of
 a function to other cells**. That is, a formula cell's value is the return value
 of a function that's applied whenever its arguments change.
 
+> ### *Point of clarification: lenses*
+> 
+> There *is* a hybrid formula/input cell, called a "lens" in Javelin parlance, which
+> is something like a formula that *can* be modified. It's a kind of cell that
+> specifies both how a value should be computed and how the input cells
+> contributing to the value should be modified. 
+>
+> Lenses are also created with the `formula` function. For more on lenses, check
+> out the [Javelin README][jh].
+
 ### Formula cell counter example
 
-Here, we augment the counter example by adding a new formula cell, `even`. It
+Here, we augment the counter example by adding a new *formula cell*, `even`. It
 contains `true` or `false`, depending on whether or not `counter` is even:
 
-```
+``` clojurescript
 (page "index.html")
 
 (def counter (cell 0))
@@ -541,7 +560,80 @@ contains `true` or `false`, depending on whether or not `counter` is even:
     (button :click #(swap! counter inc) "Increment!")))
 ```
 
-### BEGIN WIP
+### The `formula` function
+
+The `even` cell is created with the `formula` function like this:
+
+1. `(formula even?)` returns a function that should be passed the same number of
+   arguments as `even?`.
+1. `((formula even?) counter)` returns a formula cell, the value of which is
+   governed by the continuous application of `even?` to `counter`'s value.
+1. `(def even ((formula even?) counter))` assigns the formula cell to the global
+   name `even`.
+
+As a reference type like input cells and atoms, formula cells created with
+`formula` can be dereferenced at any time.
+
+The following code snippet would print the value of `even`, once, to the console:
+
+```clojurescript
+(.log js/console @even)
+```
+
+> Note: Dereferencing cells is useful when performing side-effects in callback
+> functions, but in general should be avoided.
+
+## Mapping cells to components
+
+In the typical Hoplon application, cells form the "data layer" and components
+form the "view layer".
+
+Events produced by components contribute new values to cells, and in turn zero
+or more components are updated.
+
+This flow of activity can be thought of abstractly as a loop, but concretely, it
+is not, because the occurrence of an event does not necessarily result in the
+changing of a value in a cell.
+
+Because the loop, in practice, is broken by one or more "event gaps", we can
+consider the data flow unidirectional.
+
+> Note: Javelin/cells make no effort to detect cyclical cell relationships. It's
+> entirely possible to create cycles — and freeze the browser — by linking cells
+> in a loop through a pair of add-watch calls. This almost never happens if
+> you've sufficiently avoided dereferencing cells (see above) but is useful to
+> know about regardless.
+
+We've already seen how event callbacks can modify input cell values in their
+callbacks. In this section we will examine how the values of cells are "mapped"
+to components.
+
+In particular, we will examine the three ways a cell value can influence the way a component looks:
+
+1. Setting attributes
+1. Appending text, a special case of appending children
+1. Appending children components
+
+### Setting attributes
+
+// By default attributes can be cell-valued
+// Demonstrate setting style attr based on formula cell?
+
+### Appending text
+
+// Show text macro
+
+### Appending children
+
+// for-tpl
+
+### WIP WIP WIP WIP WIP WIP 
+
+Watches are added to both `counter` and `even`, so that both the counter's value
+and whether it's even or not are changed.
+
+We are still only calling `swap!` on `counter`, and yet `even`'s value changes
+in response to changes in `counter`.
 
 By themselves, [components](#Components) can only describe the way a part of the
 page should look at any one time. To manage the way the page should look and
