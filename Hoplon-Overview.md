@@ -486,8 +486,8 @@ events. **Cells provide an important level of indirection** that promotes a
 value-oriented — not event-oriented — way of modeling an application's behavior.
 
 Instead of an application's behavior being defined directly by the order in
-which events are fired, the behavior instead depends directly on values
-contained in cells.
+which events are fired, the behavior depends directly on values contained in
+cells.
 
 The use of cells to model behavior is the primary means by which Hoplon
 applications mitigate [callback hell][callback-hell].
@@ -616,8 +616,7 @@ In particular, we will examine the three ways a cell value can influence the way
 
 ### Setting attributes
 
-// By default attributes can be cell-valued
-// Demonstrate setting style attr based on formula cell?
+[[HTML attributes and JS events (on!, do!)]]
 
 ### Appending text
 
