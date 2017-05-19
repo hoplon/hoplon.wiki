@@ -161,7 +161,7 @@ Now, on our home page:
                               3 (div "page 3!")))))
 
             :contact (div "Email us!")
-```
+````
 
 ### Benefits of routes
 
