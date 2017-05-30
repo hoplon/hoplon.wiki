@@ -1,1 +1,1 @@
-`TODO: Lein Example`
+[Consider Hoplon - Use Hoplon in a project setup with Leiningen and Figwheel](https://yogthos.net/posts/2016-06-06-WorkingWithHoplon.html)
