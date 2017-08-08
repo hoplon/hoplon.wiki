@@ -16,7 +16,7 @@ Go into the project folder, "calculator" and in the file "build.boot" change the
 
 The main file that comes in handy is found in the src/ folder and is called "index.cljs.h1". Make sure to use you're favorite editor, obviously it is EMACS. The start of the project looks as follows:
 
-clojure```
+```clojure
 (page "index.html")
 
 (html
@@ -28,11 +28,14 @@ clojure```
 
 ### Variables
 If you wish to store something, then variables come in handy. Let's change the message for the h1 tag. Add
-clojure```
+
+```clojure
 (def top-message "Calculator")
 ```
+
 Next change the h1 tag to:
-clojure```
+
+```clojure
 (h1 top-message)
 ```
 
