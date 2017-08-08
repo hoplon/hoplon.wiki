@@ -83,3 +83,22 @@ The let statement is used for local variables, we create two cells (which are me
 Next we add an (input which on change (ie. :change) resets (stores) the value of the input box into num1.
 
 Finally we have the ending where it uses a cell= to update the answer to the correct result. The (int num1) means cast it to int. This last (h3 line displays the result.
+
+# Bootstrap
+To get Bootstrap working in a project all you need to do is like to the Bootstrap Style sheet.
+
+```clojure
+(page "index.html")
+
+(html
+  (head
+   (link :href "app.css" :rel "stylesheet" :type "text/css")
+   (link :href "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" :rel "stylesheet" :type "text/css"))
+(body
+ (div :class "container"
+      (div :class "row"
+           (div :class "col-sm-4 col-sm-offset-4"
+                (h1 "Hello, Hoplon!"))))))
+```
+
+I setup a sample index page so that it shows Bootstrap working.
