@@ -52,5 +52,34 @@ Now the program is as follows:
     (h1 top-message)))
 ```
 
-#
-I will continue working on this tutorial as I better understand the language.
+###
+Now comes the more technical part. We will first show the code then explain how it works.
+
+```clojure
+(page "index.html")
+
+(def top-message "Calculator")
+
+(html
+  (head
+    (link :href "app.css" :rel "stylesheet" :type "text/css"))
+  (body
+   (let [num1 (cell 0)
+         num2 (cell 0)]
+     (div
+      (h1 top-message)
+      (p "Add")
+      (input :change #(reset! num1  @%))
+      (p "Plus")
+      (input :change #(reset! num2  @%))
+      (p "Answer")
+      (h3 (cell= (+ (int num1) (int num2))))))))
+```
+
+#### Explanation
+
+The let statement is used for local variables, we create two cells (which are meant for holding data) called num1, and num2.
+
+Next we add an (input which on change (ie. :change) resets (stores) the value of the input box into num1.
+
+Finally we have the ending where it uses a cell= to update the answer to the correct result. The (int num1) means cast it to int. This last (h3 line displays the result.
