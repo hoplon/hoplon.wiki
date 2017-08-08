@@ -92,8 +92,8 @@ To get Bootstrap working in a project all you need to do is like to the Bootstra
 
 (html
   (head
-   (link :href "app.css" :rel "stylesheet" :type "text/css")
    (link :href "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" :rel "stylesheet" :type "text/css"))
+   (link :href "app.css" :rel "stylesheet" :type "text/css")
 (body
  (div :class "container"
       (div :class "row"
