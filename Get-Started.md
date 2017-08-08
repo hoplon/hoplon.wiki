@@ -428,7 +428,7 @@ Now we have a vector of numbers. Let's see an ordered list of the click cell's
 history. Put the following in `body`:
 
 ```clojure
-(ol
+(ul
   (loop-tpl :bindings [n history]
     (li (cell= (str "n was " n)))))
 ```
@@ -445,13 +445,13 @@ The "template" code is what `loop-tpl` will base the elements it creates and man
 This would also work, but would cause many DOM nodes to be created that would never be reclaimed, even if `history` got smaller:
 
 ```clojure
-(ol (cell= (map (comp li #(str "n was " %)) history)))
+(ul (cell= (map (comp li #(str "n was " %)) history)))
 ```
 
-Here is a fancier usage of `loop-tpl` that alternates the background colors of items in the `ol`:
+Here is a fancier usage of `loop-tpl` that alternates the background colors of items in the `ul`:
 
 ```clojure
-(ol
+(ul
   (loop-tpl
     :bindings [[bg n] (cell= (map vector (cycle ["#eee" "#fff"]) history))]
     (li :css (cell= {:background-color bg})
