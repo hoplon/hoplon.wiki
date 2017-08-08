@@ -408,6 +408,14 @@ the button, you'll see the new values of `history` being printed. `cell=` and
 `print` used together are an easy way to see what cells are doing without
 attaching them to DOM nodes. This is a great way to debug.
 
+## Changing Two Properties
+
+If you need to change two different values for CSS then you can do so as follows:
+
+```clojure
+(p :css (cell= {:color "#ffffff" :background-color "black"}) "White text with black background.")
+```
+
 #### Notice
 
 Sometimes the print function will look like it is doing nothing (instead of pretty-printing to the JavaScript console). This can be caused by the JavaScript REPL hijacking the print function that hoplon tries to set.
