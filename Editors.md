@@ -23,8 +23,6 @@ Minimal vim support for Hoplon files can be added as follows:
 
 Which is basically telling vim to treat every file that ends in .hl exactly as it would treat a clojure file.
 
-# [Spacemacs](http://spacemacs.org/)
+# [Spacemacs](http://spacemacs.org/)/Emacs
 
-Add this to `dotspacemacs/user-config`:
-
-    (add-to-list 'auto-mode-alist '("\\.cljs\\.hl$" . clojure-mode))
+See [this document](https://github.com/hoplon/hoplon/wiki/For-Emacs-users).
