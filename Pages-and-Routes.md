@@ -61,7 +61,7 @@ As with all static pages, navigating to a new page requires a page reload.
 
 ## Routes
 
-Hoplon provides a `route-cell` function that returns a Javelin cell that responds to the URL hash. You can think of this as a function cell that watches everything after and including the `#` in the URL.
+`hoplon/brew` provides `hoplon.history`, and the `history-cell` function that returns a Javelin cell that responds to the URL hash, using the HTML5 History API.
 
 You may be used to frameworks where a "route" always defines everything output to the browser window. As Hoplon has the concept of both "pages" and "routes", it is possible to combine both to achieve navigation and dynamic page structures.
 
@@ -70,9 +70,10 @@ Routes can simulate navigation through the use of template macros.
 The simplest possible example is a "two page" application with routes "#home" and "#contact":
 
 ````clojure
-(page "index.html")
+(page "index.html"
+  (:require [hoplon.history :as history]))
 
-(def route (route-cell))
+(def route (history/history-cell))
 (html (body (nav (a :href "/#home" "Home") (a :href "/#contact" "Contact us"))
             (case-tpl route
                       "#home" (div "Welcome home")
