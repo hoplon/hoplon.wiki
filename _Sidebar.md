@@ -24,7 +24,7 @@
 - [[How is a hl file different?]]
 - [[Packaging]]
 - [[Development]]
-
+- [[Storage Cells]]
 ## Hoplon with...
 
 - [[Hoplon with CSS Libs]]
