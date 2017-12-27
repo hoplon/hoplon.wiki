@@ -25,6 +25,8 @@
 - [[Packaging]]
 - [[Development]]
 - [[Storage Cells]]
+- [[Performance]]
+
 ## Hoplon with...
 
 - [[Hoplon with CSS Libs]]
