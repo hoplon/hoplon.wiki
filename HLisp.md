@@ -333,3 +333,17 @@ invoked, producing a single JavaScript file, _main.js_.
 * [Hlisp](https://github.com/micha/hlisp) previous attempt at interpreted Lisp.
 * [Declarify.js](https://github.com/micha/declarify.js) exploration of FRP in the browser.
 * [Golf](http://golf.github.com) initial attempts.
+
+# HLisp Comments 
+
+When commenting out a form in a .hl file, you should use #_ rather than (comment ...).
+So this should work fine:
+
+```
+#_ (h3 (text "hello, ~{urpc/user}!"))
+```
+But this causes problems:
+
+```
+(comment (h3 (text "hello, ~{urpc/user}!")))
+```
