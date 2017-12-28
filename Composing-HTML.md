@@ -86,7 +86,7 @@ Normal clojure destructuring works with `defelem`:
 
 This will work with either a map of attributes passed in as the first argument, or with the keyword/value pairs which are collected in a map internally and destructured the same way. 
 
-See [[HTML attributes and JS events (on!, do!)]] for more information.
+See [[HTML Attributes and JS Events]] for more information.
 
 #### Children
 
