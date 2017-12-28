@@ -1,4 +1,4 @@
-In Hoplon core, all of the standard HTML tags except `body` and `head` are implemented using the private function `make-elem-ctor`. (For the unfamiliar, ctor usually means "constructor".) This function simply invokes a little JS interop to create a single HTML tag.
+In Hoplon core, all of the standard HTML tags except `body` and `head` are implemented using the private function `mkelem`. This function simply invokes a little JS interop to create a single HTML tag.
 
 This facilitates building HTML directly through nested clojure functions.
 
