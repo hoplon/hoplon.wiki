@@ -14,6 +14,8 @@ Here are a few things which might clear that up:
 
 - **JS calculations are faster than directly manipulating the DOM.** If you were previously writing code where you `read-DOM->calculate->write-DOM` repeatedly, this is comparing apples to oranges when considering `read-memory->calculate->write-changes-to-DOM`.
 
+## Eagerness
+
 One legitimate performance consideration is the _eagerness_ of Javelin cells. The graph of cell values can certainly thrash CPU and lead to "jank" (http://jankfree.org/) if expensive calculations are triggered in very quick succession, e.g. on a scroll event.
 
 This problem of jank is not specific to, nor exacerbated by Hoplon - although it is not immediately obvious to a casual observer how to deal with jank caused by eager evaluation.
