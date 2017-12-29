@@ -84,3 +84,7 @@ The second option is usually a better solution:
 ```
 
 This works because `memoize` treats the cell passed to `my-fn` itself as the key for its internal lookups, not the changing value of the cell. This covers the case where we re-use the same input cell in multiple places. If we want to memoize on the input cell's _value_ then we can simply memoize `do-expensive-stuff!` instead of `my-fn`.
+
+## More reading
+
+- https://github.com/hoplon/javelin/issues/12#issuecomment-354424522
