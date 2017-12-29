@@ -16,9 +16,9 @@ Here are a few things which might clear that up:
 
 ## Eagerness
 
-One legitimate performance consideration is the _eagerness_ of Javelin cells. The graph of cell values can certainly thrash CPU and lead to "jank" (http://jankfree.org/) if expensive calculations are triggered in very quick succession, e.g. on a scroll event.
+One legitimate performance consideration is the _eagerness_ of Javelin cells. The graph of cell values can certainly thrash CPU and lead to "jank" (http://jankfree.org/) if expensive calculations are triggered in very quick succession, e.g. on a `scroll` or `mousemove` event.
 
-This problem of jank is not specific to, nor exacerbated by Hoplon - although it is not immediately obvious to a casual observer how to deal with jank caused by eager evaluation.
+This problem of jank is not specific to, nor exacerbated by Hoplon - although it is also not immediately obvious how to deal with jank caused by eager evaluation.
 
 A common general pattern when working with Javelin is to write functions that accept cells and/or values and returns formula cells with "special" behaviour. Here is a simple example demonstrating using this pattern to create a "throttled" lens cell (a lens cell has both "getter" and "setter" functionality):
 
@@ -41,3 +41,46 @@ A common general pattern when working with Javelin is to write functions that ac
 
 We can pass an initial value to this `throttle-cell` and call `reset!` on it whenever we like, just like a regular cell, but it will only propagate new values to the cell graph at most once every X ms.
 
+We could also use native Google Closure functionality like the debouncer (https://google.github.io/closure-library/api/goog.async.Debouncer.html) for more sophisticated jank handling, or write more complex custom logic.
+
+## Duplicate calculations
+
+We can also find ourselves duplicating calculations when making repeat use of a CPU heavy formula cell.
+
+Imagine a situation where we have a function that accepts a cell and returns an expensive formula cell:
+
+```clojure
+(defn my-fn
+  [c]
+  {:pre [(j/cell? c)]
+   :post [(j/cell? c)]}
+  (j/cell= (do-expensive-stuff! c)))
+```
+
+Each time we call `my-fn` we will get a _new_ cell that will call `do-expensive-stuff!` every time that `c` changes - _even if we pass the same `c` cell_ to `my-fn` in multiple places. This effectively duplicates the CPU usage for every `my-fn` call, which is not ideal.
+
+We have two simple options to avoid duplication here:
+
+- define a single static formula cell as application state
+- memoize `my-fn`
+
+The first option is a quick and dirty fix by shifting the `fn` into centralised state:
+
+```clojure
+(def my-expensive-cell (j/cell= (do-expensive-stuff! c)))
+```
+
+Often you won't want to do this, for all the normal reasons that you might want to avoid application state, and we also lose the ability to paramaterise our logic.
+
+The second option is usually a better solution:
+
+```clojure
+(defn -my-fn
+  [c]
+  {:pre [(j/cell? c)]
+   :post [(j/cell? c)]}
+  (j/cell= (do-expensive-stuff! c)))
+(def my-fn (memoize -my-fn))
+```
+
+This works because `memoize` treats the cell passed to `my-fn` itself as the key for its internal lookups, not the changing value of the cell. This covers the case where we re-use the same input cell in multiple places, if we want to memoize on the input cell's _value_ then we can simply memoize `do-expensive-stuff! instead of `my-fn`.
