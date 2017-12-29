@@ -39,7 +39,7 @@ A common general pattern when working with Javelin is to write functions that ac
    (j/cell= c #(when-not @locked? (reset! c %))))))
 ```
 
-We can pass an initial value to this `throttle-cell` and call `reset!` on it whenever we like, just like a regular cell, but it will only propagate new values to the cell graph at most once every X ms.
+We can pass an initial value to this `throttle-cell` and call `reset!` on the returned cell whenever we like, just like a regular cell, but it will only propagate new values to the cell graph at most once every X ms.
 
 We could also use native Google Closure functionality like the debouncer (https://google.github.io/closure-library/api/goog.async.Debouncer.html) for more sophisticated jank handling, or write more complex custom logic.
 
