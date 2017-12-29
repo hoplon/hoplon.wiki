@@ -18,7 +18,7 @@ Here are a few things which might clear that up:
 
 One legitimate performance consideration is the _eagerness_ of Javelin cells. The graph of cell values can certainly thrash CPU and lead to "jank" (http://jankfree.org/) if expensive calculations are triggered in very quick succession, e.g. on a `scroll` or `mousemove` event.
 
-This problem of jank is not specific to, nor exacerbated by Hoplon - although it is also not immediately obvious how to deal with jank caused by eager evaluation.
+This problem of jank is not specific to, nor exacerbated by Hoplon - although it is also not always immediately obvious how to deal with jank caused by eager evaluation.
 
 A common general pattern when working with Javelin is to write functions that accept cells and/or values and returns formula cells with "special" behaviour. Here is a simple example demonstrating using this pattern to create a "throttled" lens cell (a lens cell has both "getter" and "setter" functionality):
 
