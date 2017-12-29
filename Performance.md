@@ -62,7 +62,7 @@ Each time we call `my-fn` we will get a _new_ cell that will call `do-expensive-
 We have two simple options to avoid duplication here:
 
 - define a single static formula cell as application state
-- memoize `my-fn`
+- memoize `my-fn` using native cljs functionality
 
 The first option is a quick and dirty fix by shifting the `fn` into centralised state:
 
