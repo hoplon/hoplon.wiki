@@ -20,7 +20,7 @@ One legitimate performance consideration is the _eagerness_ of Javelin cells. Th
 
 This problem of jank is not specific to, nor exacerbated by Hoplon - although it is also not always immediately obvious how to deal with jank caused by eager evaluation.
 
-A common general pattern when working with Javelin is to write functions that accept cells and/or values and returns formula cells with "special" behaviour. Here is a simple example demonstrating using this pattern to create a "throttled" lens cell (a lens cell has both "getter" and "setter" functionality):
+A common general pattern when working with Javelin is to write functions that accept cells and/or values and return formula cells with "special" behaviour. Here is a simple example demonstrating using this pattern to create a "throttled" lens cell (a lens cell has both "getter" and "setter" functionality):
 
 ```clojure
 (defn throttle-cell
