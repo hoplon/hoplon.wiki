@@ -87,4 +87,4 @@ This works because `memoize` treats the cell passed to `my-fn` itself as the key
 
 ## More reading
 
-- https://github.com/hoplon/javelin/issues/12#issuecomment-354424522
+- https://github.com/hoplon/javelin/issues/12
