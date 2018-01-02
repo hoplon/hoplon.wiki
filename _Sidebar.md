@@ -24,6 +24,7 @@
 - [[Development]]
 - [[Storage Cells]]
 - [[Performance]]
+- [[Pre-Rendering]]
 
 ## Hoplon with...
 
