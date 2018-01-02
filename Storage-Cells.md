@@ -1,16 +1,16 @@
 Storage cells provide a way to implement client side persistent storage.
 
-The protocol `IStorageBackend` can be extended by any custom type to create a new storage backend.
-
-A default type is provided for convenience `StorageBackend`. This backend can be used with browser provided API's. The function `html-storage` wraps this backend with default behaviour, and allows developers to specify which browser API they would like to use.
-
-The two provided backends are:
+For example, to create a local storage cell:
 ```
-(defn local-storage
-  [atom k & {:keys [ignore-existing]}]
-  (html-storage atom js/localStorage k :ignore-existing ignore-existing))
+(defc my-storage nil)
 
-(defn session-storage
-  [atom k & {:keys [ignore-existing]}]
-  (html-storage atom js/sessionStorage k :ignore-existing ignore-existing))
+(local-storage my-storage :my-key)
 ```
+
+This will bind the value of my-storage using a lookup key `:my-key`. You can optionally pass `:ignore-existing true` to ignore the current storage data.
+
+Hoplon provides a few storage providers built-in; `local-storage` and `session-storage`.
+
+These storage providers extend `html-storage` which accepts any browser storage API as it's backend.
+
+Under the hood, `html-storage` creates an instance of `StorageBackend` which is a generic record for use with browser storage API's and implements the `IStorageBackend` protocol.
