@@ -16,7 +16,7 @@ These `script` tags configure the loading of (in order):
    - This will *implicitly* extend `js/Elements` with the `IFn` protocol, allowing us to call elements as functions.
    - `html`/`head`/`body` elements attach their attributes and children.
    - Hoplon elements within the `body` are created and attached to the DOM.
-   - [[Pre-Rendering]] can cache elements created up to this point.
+   - [[Pre-Rendering]] can cache elements created up to this point. Use `hoplon.core/prerendering?` to detect this state.
 
 ### 4. Window Ready
 The window `load` event will fire, allowing developers to respond to the page load.
