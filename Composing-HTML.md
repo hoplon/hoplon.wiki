@@ -169,7 +169,7 @@ The last example fails because only `(span "bar")` is returned by `foo-and-bar`,
 
 While Hoplon's native handling of HTML is neat, and more powerful than a traditional template system, it doesn't get us much more than raw HTML if we have to build an entire DOM one tag at a time.
 
-What we really want is the ability to create reusable, parametrized **elements** representing a dynamic (programmable) set of HTML tags that work together in some way.
+What we really want is the ability to create reusable, parameterized **elements** representing a dynamic (programmable) set of HTML tags that work together in some way.
 
 The system that Hoplon core uses to create individual HTML tags is private, and only really suitable for defining individual HTML specification compliant tags anyway. Hoplon provides a macro called `defelem` for building these custom elements with explicit handling of **attributes** and **children**, which we will see the importance of below.
 
