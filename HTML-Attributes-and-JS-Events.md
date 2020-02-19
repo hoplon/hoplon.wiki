@@ -50,7 +50,11 @@ Note that `do!` will only detect cells passed as the value and not walk through 
 (div :class {"my-class" (cell= add-class)} "foo")
 ```
 
+## Default `on!` methods
+
 Unlike the `on!` multimethod, Hoplon implements quite a few special cases for the `do!` multimethod beyond the basic attribute handling.
+
+**You must `require` one of the provided [[Attribute Providers]] before any of the following will work.**
 
 <table>
   <tr>
