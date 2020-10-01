@@ -76,8 +76,8 @@ The simplest possible example is a "two page" application with routes "#home" an
 (def route (history/history-cell))
 (html (body (nav (a :href "/#home" "Home") (a :href "/#contact" "Contact us"))
             (case-tpl route
-                      "#home" (div "Welcome home")
-                      "#contact" (div "Email us"))))
+                      "home" (div "Welcome home")
+                      "contact" (div "Email us"))))
 ````
 
 Navigating to any URL fragment will update the route cell, and cause the DOM to update appropriately.
