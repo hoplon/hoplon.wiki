@@ -156,14 +156,11 @@ compiles to JavaScript.
 
 ### LispyScript
 
-[LispyScript](http://lispyscript.com/) is JavaScript with Lispy syntax and
+[LispyScript](https://github.com/santoshrajan/lispyscript) is JavaScript with Lispy syntax and
 macros.
 
 * Excellent JavaScript interop, since it _is_ JavaScript.
-* [Macros](http://lispyscript.com/docs/#macros).
-* [Monads](http://lispyscript.com/docs/#monads)&mdash;the [VX module](http://vxmodules.wikia.com/wiki/What_is_a_VX_module)
-  of functional programming. Just kidding.
-* [Templates](http://lispyscript.com/docs/#templates)
+* Has macros, monads, templates
 
 ### Custom Interpreter
 
