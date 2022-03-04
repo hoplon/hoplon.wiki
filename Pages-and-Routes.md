@@ -45,13 +45,13 @@ Note that the `page` macro itself is optional as well and is only provided for c
 
 ### Benefits of pages
 
-Pages are very simple to setup through the use of a single macro.
+Pages are very simple to set up through the use of a single macro.
 
 URL navigation is as simple as any other collection of static `.html` files.
 
 It is possible to start calling Hoplon and Javelin functions without juggling namespaces, making it easy to get started with Hoplon.
 
-The browser memory for each page is automatically isolated, so there is no chance of accidentally forgetting to cleanup DOM elements upon navigation.
+The browser memory for each page is automatically isolated, so there is no chance of accidentally forgetting to clean up DOM elements upon navigation.
 
 ### Drawbacks of pages
 
