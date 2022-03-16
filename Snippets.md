@@ -11,7 +11,7 @@
 ```
 From @thedavidmeister on #hoplon clojurians channel.
 
-## An element that knows it's own size
+## An element that knows its own size
 ```clojure
 ; ResizeObserver polyfill.
 {:file "https://raw.githubusercontent.com/que-etc/resize-observer-polyfill/master/dist/ResizeObserver.js"
