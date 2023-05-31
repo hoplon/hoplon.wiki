@@ -28,18 +28,17 @@ ClojureScript in.
 
 Install [deps-new](https://github.com/seancorfield/deps-new) if you haven't already:
 
-    clojure -Ttools install io.github.seancorfield/deps-new '{:git/tag "v0.5.1"}' :as new
+    clojure -Ttools install io.github.seancorfield/deps-new '{:git/tag "v0.5.2"}' :as new
 
 And then generate a starter project with:
 
-    clojure -Sdeps '{:deps {io.github.hoplon/project-template {:git/tag "v0.2.0" :git/sha "5a10650"}}}' -Tnew create :template hoplon/hoplon :name example/address-book
+    clojure -Sdeps '{:deps {io.github.hoplon/project-template {:git/tag "v0.3.0" :git/sha "ed6ce5f"}}}' -Tnew create :template hoplon/hoplon :name example/address-book
 
 The above command creates an `address-book` directory wherever you ran it. The directory has the following structure:
 
     address-book/
     ├── LICENSE             - The suggested license, you can change it to any license that you want.
     ├── package.json        - Dependencies from npm
-    ├── package-lock.json   - Lockfile of npm dependencies
     ├── public              - This directory will contain the resulting javascript from building the application
     │   └── index.html      - The html that will load the application javascript.
     ├── README.md           - A basic readme with instructions on how to setup and run the application
