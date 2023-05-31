@@ -282,9 +282,9 @@ reactively. Let's do that now.
 Add the following below `(def clicks ...)`:
 
 ```clojure
-(def history (cell []))
+(j/defc history [])
 (add-watch hello-message :history #(swap! history conj %3))
-(cell= (js/console.log history))
+(j/cell= (js/console.log history))
 ```
 
 This accomplishes the following
@@ -326,8 +326,8 @@ of items in the `ul`:
 
 ```clojure
 (h/ul
-  (h/loop-tpl :bindings [[bg h] (cell= (map vector (cycle ["#eee" "#fff"]) history))]
-    (h/li :style (cell= (str "background-color:" bg ";"))
+  (h/loop-tpl :bindings [[bg h] (j/cell= (map vector (cycle ["#eee" "#fff"]) history))]
+    (h/li :style (j/cell= (str "background-color:" bg ";"))
       (h/text "Message was: ~{h}"))))
 ```
 
