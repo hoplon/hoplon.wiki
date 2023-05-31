@@ -1,5 +1,5 @@
 * [Cell Printing](#cell-printing)
-* [Attribute Inheritance](#attribute-namespaces)
+* [Attribute Inheritance](#attribute-inheritance)
 * [Dragging](#dragging)
 * [Lenses with Javelin RPCs](#lenses-with-javelin-rpcs)
 
