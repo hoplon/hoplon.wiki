@@ -162,7 +162,7 @@ to those one can build in spreadsheet applications like Excel.
 We have a cell in the example, it is defined using `j/defc`:
 
 ```clojure
-(j/defc hello-message "Hello Hoplon!")
+(j/defc hello-message "Lisp Rules!")
 ```
 
 This is an *input cell*. There are two kinds of cells in Javelin, input
@@ -226,7 +226,7 @@ Your whole file should look like this after all the changes we did until now:
     [hoplon.core :as h]
     [javelin.core :as j]))
 
-(j/defc hello-message "Hello Hoplon!")
+(j/defc hello-message "Lisp Rules!")
 (j/defc= message-char-count (count hello-message))
 
 (defn hello []
