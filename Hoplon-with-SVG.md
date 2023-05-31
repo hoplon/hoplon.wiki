@@ -1,8 +1,8 @@
 # Use SVG Elements
-To include svg elements in your project add the `hoplon.svg` namespace to your page or namespace declaration.
+To include svg elements in your project add the `hoplon.svg` namespace to your namespace declaration.
 
 ```cljs
-(page "index.html"
+(ns my.app
   (:require [hoplon.svg :as svg]))
 ```
 
