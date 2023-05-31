@@ -239,7 +239,7 @@ Your whole file should look like this after all the changes we did until now:
 
 Now, the paragraph's content will start with `The message has 11 chars.` and the
 number will increase as you add more chars. As you can see, the `text` macro supplies
-stringinterpolation. `text` returns a Text node containing the interpolated string.
+string interpolation. `text` returns a Text node containing the interpolated string.
 
 ### Cell attributes
 
