@@ -9,37 +9,6 @@
 If you want to see how the `thingy-cell` cell changes
 you can always do `(cell= (pr :thingy thingy-cell))`
 
-# Namespaces
-
-Splitting your work into multiple namespaces is good practice, and keeps your code manageable and clean. For some, it might not be immediately obvious how to do this in hoplon, given the `.cljs.hl` extension.  Treat it like any clojure/script namespace by creating a new file, and declaring your namespace. This file should have the `.cljs.hl` extension.
-
-```clojure
-;; reusable_components.cljs.hl
-(ns my-project.reusable-components
-  (:require [clojure.string :as string]))
-
-(defelem my-namespaced-component
-  [{:keys [first-attr second-attr]} children]
-  (div :class "reduce-reuse-recycle" 
-    children))
-```
-
-Then in your `index.cljs.hl` file:
-
-```clojure
-;; index.cljs.hl
-(page "index.html"
-  (:require [my-project.reusable-components :as c])
-  
-  (html
-    (body
-      (c/my-namespaced-component
-         :first-attr "herp" 
-         :second-attr "derp"
-         (div "Hello World!")))))
-```
-
-For your other `.cljs.hl` files that don't use `page`, such as other namespaced components, the behavior is no different from any clojure or clojurescript file.
 
 # Attribute inheritance
 
@@ -57,7 +26,7 @@ A simple example:
 ;; <div class="give this child a gift"></div>
 ```
 
-For a more useful example, we borrow from hoplon's twitter boot strap code found here: https://github.com/hoplon/twitter-bootstrap/blob/master/src/hoplon/twitter/bootstrap.cljs.hl
+For a more useful example, we borrow from hoplon's twitter bootstrap code found here: https://github.com/hoplon/twitter-bootstrap/blob/master/src/hoplon/twitter/bootstrap.cljs.hl
 
 ```clojure
 (defelem active
@@ -67,7 +36,7 @@ For a more useful example, we borrow from hoplon's twitter boot strap code found
 
 This allows us to keep `kid`'s classes presentational.
 
-This neat trick extends to other attributes like the click event.
+This neat trick extends to other attributes, like the click event.
 
 ```clojure
 (defelem wrapper
@@ -108,7 +77,7 @@ The `on` multimethod is useful here.
 
 # Lenses with Javelin RPCs
 
-Lenses can be used with rpc calls to update parts of a cell. In this case, we create a lens that simply concatenates new posts to the existing list of posts. We specify a timestamp and quantity so the server can know which and how many posts to send.
+Lenses can be used with rpc calls to update parts of a cell. In this case, we create a lens that simply concatenates new posts to the existing list of posts. We specify a timestamp and quantity, so the server can know which and how many posts to send.
 
 ```clj
 (defc posts [])
