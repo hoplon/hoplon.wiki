@@ -13,9 +13,7 @@
     * [Create a scratch project for experimenting](#create-a-scratch-project-for-experimenting)
 * [Components](#components)
   * [HLisp](#hlisp)
-    * [.cljs.hl file format](#cljshl-file-format)
     * [.cljs file format](#cljs-file-format)
-      * [Generating HTML without .cljs.hl](#generating-html-without-cljshl)
       * [.cljs file with manual HTML](#cljs-file-with-manual-html)
     * [Relationship to HTML and prerender](#relationship-to-html-and-prerender)
   * [Custom Components](#custom-components)
@@ -39,7 +37,7 @@
 
 ## What's Hoplon?
 
-[Hoplon][hoplon.io] is a [ClojureScript][cljs] and [Clojure][clj] framework for
+[Hoplon][hoplon.io] is a [ClojureScript][cljs] library for
 developing [Single-page Applications][spa].
 
 Hoplon is delivered as a set of libraries that can be composed to create
