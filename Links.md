@@ -3,4 +3,4 @@
 [Source code from talk](https://github.com/danielneal/skills-matter-talk-reactive-web-apps/tree/master/demo)
 
 # Blogs and Articles
-* [A Dashboard With Hoplon (Alan Dipert)](http://adzerk.com/blog/2014/10/a-dashboard-with-hoplon/)
+* [A Dashboard With Hoplon (Alan Dipert)](https://medium.com/kevel/a-dashboard-with-hoplon-9e6b7621e89b)
