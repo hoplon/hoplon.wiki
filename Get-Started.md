@@ -161,7 +161,9 @@ to those one can build in spreadsheet applications like Excel.
 
 We have a cell in the example, it is defined using `j/defc`:
 
-    (j/defc hello-message "Hello Hoplon!")
+```clojure
+(j/defc hello-message "Hello Hoplon!")
+```
 
 This is an *input cell*. There are two kinds of cells in Javelin, input
 and formula. Input cells are for collecting values from the user or elsewhere,
