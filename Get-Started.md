@@ -1,7 +1,8 @@
 ## Hello friend, and welcome to the world of Hoplon!
 
-[Hoplon] a [ClojureScript] library that unify some of the web platform's idiosyncrasies and present
-a fun way to design and build single-page web applications.
+[Hoplon] is a [ClojureScript] library that unify some of the web platform's 
+idiosyncrasies and present a fun way to design and build single-page web
+applications.
 
 This page will walk you through installing the necessary tools and creating a
 toy application. Please feel free to edit this page if you notice errors or
