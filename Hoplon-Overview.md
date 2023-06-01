@@ -6,10 +6,8 @@
   * [What's Hoplon?](#whats-hoplon)
   * [Using this document](#using-this-document)
   * [Basic development setup](#basic-development-setup)
-    * [Install the Java Development Kit](#install-the-java-development-kit)
-      * [Windows and Mac](#windows-and-mac)
-      * [GNU/Linux](#gnulinux)
-    * [Install Boot](#install-boot)
+    * [Install Clojure](#install-clojure)
+    * [Install nodejs](#install-nodejs)
     * [Create a scratch project for experimenting](#create-a-scratch-project-for-experimenting)
 * [Components](#components)
   * [HLisp](#hlisp)
@@ -72,6 +70,7 @@ https://clojure.org/guides/install_clojure
 ### Install nodejs
 https://nodejs.org/en/download
 
+### Create a scratch project for experimenting
 Install [deps-new](https://github.com/seancorfield/deps-new) if you haven't already:
 
     clojure -Ttools install io.github.seancorfield/deps-new '{:git/tag "v0.5.2"}' :as new
