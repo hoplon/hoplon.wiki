@@ -22,7 +22,6 @@
     * [Component libraries](#component-libraries)
     * [`defelem` convenience macro](#defelem-convenience-macro)
 * [Components with cells](#components-with-cells)
-* TODO [Remotes](#remotes)
 * TODO [Advanced Topics]()
   * TODO [Routing]()
   * TODO [do! and on! multimethods]()
@@ -40,11 +39,8 @@
 [Hoplon][hoplon.io] is a [ClojureScript][cljs] library for
 developing [Single-page Applications][spa].
 
-Hoplon is delivered as a set of libraries that can be composed to create
-ClojureScript SPAs, optionally with a Clojure backend.
-
-In particular, Hoplon applications are usually made up of three things:
-*components*, *cells*, and *remotes*.
+In particular, Hoplon applications are usually made up of two things:
+*components* and *cells*
 
 1. *components* are ClojureScript functions that return other components
    or [DOM nodes][domnode] and are composed to form user interfaces.
@@ -54,11 +50,6 @@ In particular, Hoplon applications are usually made up of three things:
    transactional state transitions in response to user or server-sent events.
    * control how the application **looks and behaves over time**
    * delivered by the [hoplon/javelin][hj] library
-1. *remotes* are Clojure functions that can be called asynchronously from
-   ClojureScript. Instead of returning a value, these functions cause
-   client-side cells to be updated.
-   * control how the application **interacts with the outside world**
-   * delivered by the [hoplon/castra][castra] library
 
 ## Using this document
 
@@ -75,76 +66,48 @@ Hoplon without setting up a development environment.
 ## Basic development setup
 
 Follow the instructions below to set up your computer to develop Hoplon
-applications. Windows 10, recent versions of OS X, and most distributions of
-GNU/Linux are suitable operating systems. Windows 7 may or may not work. If you
-are on Windows 7, you should consider developing on
-an [Ubuntu VM](http://askubuntu.com/a/153098).
+applications. Windows, MacOs and Linux will all work fine.
 
-### Install the Java Development Kit
+### Install clojure
+https://clojure.org/guides/install_clojure
 
-First, you'll need to install the "Java Development Kit" or JDK on your
-computer. You need version 8 or higher, so even if you have version 8 or
-below already installed, you should install the latest version.
+### Install nodejs
+https://nodejs.org/en/download
 
-You can check which version of the JDK you have installed by trying `javac -version` in a terminal or console.  If it reports 1.8, you can skip this section.
+Install [deps-new](https://github.com/seancorfield/deps-new) if you haven't already:
 
-> Note: JDK version 8 is also referred to in some places as JDK version 1.8.  They are the same version.
+    clojure -Ttools install io.github.seancorfield/deps-new '{:git/tag "v0.5.2"}' :as new
 
-Among other things, the JDK includes the `java` and `javac` commands. `java`
-starts the "Java Virtual Machine" or JVM, which is the platform that Clojure
-code runs in. `javac` compiles `.java` files.
+And then generate a starter project with:
 
-The workshop is oriented around the web browser platform and ClojureScript, but
-the tools we'll be using (boot, the ClojureScript compiler) are
-JVM/Clojure-based.
+    clojure -Sdeps '{:deps {io.github.hoplon/project-template {:git/tag "v0.3.0" :git/sha "ed6ce5f"}}}' -Tnew create :template hoplon/hoplon :name example/example-project
 
-#### Windows and Mac
+The above command creates an `address-book` directory wherever you ran it. The directory has the following structure:
 
-JDKs for various platforms can be downloaded here:
-http://www.oracle.com/technetwork/java/javase/downloads/index-jsp-138363.html If
-you are on Windows or Mac, this is where you should obtain the JDK.
+    address-book/
+    ├── LICENSE
+    ├── package.json
+    ├── public
+    │   └── index.html
+    ├── README.md
+    ├── shadow-cljs.edn
+    └── src
+        └── example_project
+            ├── main.cljs
+            └── view.cljs
 
-#### GNU/Linux
+Enter the directory.
 
-OpenJDK, an open-source version of Oracle's "official" JDK, might also be
-available for your platform. It is also suitable. If you are using GNU/Linux, it
-might be easier for you to install OpenJDK through your package manager than to
-download and install the Oracle JDK.
+Install node dependencies (you will only need to do this again if you change
+your npm dependencies on `package.json`:
 
-### Install Boot
+    npm install
 
-Follow the instructions for installing `boot` for your platform here:
-https://github.com/boot-clj/boot#install
+Then run the build tool in development mode:
 
-### Create a scratch project for experimenting
+    npx shadow-cljs watch app
 
-Now that you have Boot installed, you can scaffold a bare-bones Hoplon project
-with the following command in a shell:
-
-```
-boot -d seancorfield/boot-new new -t hoplon -n hoplon-test-project
-```
-
-This should create a directory called `hoplon-test-project` with a structure similar to this:
-
-```
-hoplon-test-project/
-├── assets
-│   └── app.css
-├── boot.properties
-├── build.boot
-├── README.md
-└── src
-    └── index.cljs.hl
-```
-
-Enter the directory. To start continuous compilation and a local development server, run:
-
-```
-boot dev
-```
-
-Open http://localhost:8000 in your browser. Then, open `src/index.cljs.hl` in
+Open http://localhost:8000 in your browser. Then, open `src/example_project.view.cljs` in
 your favorite text editor. You should see the page reload automatically when you
 save changes.
 
@@ -153,9 +116,7 @@ save changes.
 ## HLisp
 
 User-defined components and the browser's native DOM nodes are aligned through a
-set of conventions we call [HLisp][hlisp]. [hoplon/hoplon][hh] provides optional
-`hoplon` and `prerender` [Boot][bootclj] tasks to make working with HLisp
-easier.
+set of conventions we call [HLisp][hlisp].
 
 For example, this HTML fragment:
 
@@ -168,91 +129,24 @@ For example, this HTML fragment:
 can be expressed in ClojureScript using HLisp conventions as:
 
 ```clojurescript
-(span :class "urgent"
-  (a :href "http://www.zombon.com/" "Zombo"))
+(h/span :class "urgent"
+  (h/a :href "http://www.zombon.com/" "Zombo"))
 ```
 
 In the example above:
 
-1. `span` and `a` are function calls to constructor functions defined in [hoplon.core][hoplon.core].
+1. `h/span` and `h/a` are function calls to constructor functions defined in [hoplon.core][hoplon.core].
 1. Constructor functions parse their arguments for attribute pairs and children, and apply the attribute values and append child nodes to the elements they return.
 1. Strings like `"Zombo"` are parsed as DOM text nodes and appended to their parent element.
 
 To simplify the programmatic creation of nodes, HLisp also supports map syntax for attributes:
 
 ```clojurescript
-(span {:class "urgent"}
-  (a {:href "http://www.zombon.com/"} "Zombo"))
+(h/span {:class "urgent"}
+  (h/a {:href "http://www.zombon.com/"} "Zombo"))
 ```
 
-### .cljs.hl file format
-
-Hoplon applications are typically developed and deployed with
-the [Boot][bootclj] build tool. To ease the use of HLisp, [hoplon/hoplon][hh]
-contains a `hoplon` Boot task for converting `.cljs.hl` files into `.cljs` and
-`.html` files.
-
-The resulting `.cljs` files can then be compiled to `.js` using the
-ClojureScript compiler. The generated "entrypoint" `.html` files are configured
-to load that `.js` on page load.
-
-`.cljs.hl` files implicitly refer functions and macros from the `hoplon.core`
-and `hoplon.javelin` namespaces.  Here is a minimal `index.cljs.hl`:
-
-```clojurescript
-(page "index.html")
-
-(html
-  (head
-    (title "Hello world"))
-  (body
-    (p "Hello world")))
-```
-
-1. `page` is a macro like `ns`, except instead of defining a namespace, it defines an HTML file to output
-1. `page` supports `:require` clauses DSL, same as `ns`
-1. `html` is a special constructor function that loads its children as the page content on page load
-
-> Note that the `meta` HTML tag constructor function is called `html-meta` so as
-> not to conflict with the `meta` function provided by ClojureScript.
-
-Hoplon applications typically start as a single `index.cljs.hl` file. As the
-application grows, functions tend to be extracted into normal `.cljs` files and
-then included from `.cljs.hl` files.
-
-### .cljs file format
-
-It's also possible to write Hoplon applications:
-
-1. Without `.cljs.hl` files, but still using the `hoplon` task to generate entrypoint HTML
-1. Without the Hoplon Boot task, by manually creating entrypoint HTML
-
-#### Generating HTML without .cljs.hl
-
-Metadata can be added to a namespace symbol in a regular `.cljs` file to
-indicate to the Hoplon task what HTML to generate:
-
-`src/app/index.cljs`:
-```clojurescript
-(ns ^{:hoplon/page "index.html"} app.index
-  (:require [hoplon.core :as h]))
- 
-(h/html
-  (h/head
-    (h/title "Hello world"))
-  (h/body
-    (h/p "Hello world")))
-```
-
-#### .cljs file with manual HTML
-
-Boot and the `hoplon` task are not required to use the Hoplon libraries in
-a [Leiningen][lein]-based
-project. [See this blog post by Dmitri Sotnikov][hoplon-lein] for further
-explanation.
-
-### Relationship to HTML and prerender
-
+### Relationship to HTML
 While HLisp-style ClojureScript and HTML files describe the same thing - the
 structure of a document or document fragment - HLisp is **not** an alternative
 HTML syntax. That is, HLisp is not converted to HTML. It is converted ultimately
@@ -260,17 +154,6 @@ to JavaScript, via ClojureScript.
 
 As such, HTML files in Hoplon projects usually only serve the purpose of
 including and loading JavaScript. They are the entrypoint.
-
-[hoplon/hoplon][hh] does include a `prerender` task that
-uses [phantomjs][phantomjs], a headless browser. to load Hoplon applications and
-dump the resulting DOM as HTML. This can be useful for [SEO][seo] or to present
-content, such as a "Loading" page, that should be visible before JavaScript is
-loaded.
-
-While the `prerender` task could be used to build "static sites" with Hoplon,
-this isn't usually done, and is not recommended. If you need to build a large
-static content site, you should consider [perun][perun] or some other static
-site generation tool.
 
 ## Custom Components
 
@@ -280,16 +163,10 @@ native browser elements.
 ### Component definition and invocation
 
 ```clojurescript
-(page "index.html")
-
 (defn say-hello [msg]
-  (p msg))
+  (h/p msg))
 
-(html
-  (head
-    (title "Hello world"))
-  (body
-    (say-hello "Hello world")))
+(say-hello "Hello world")
 ```
 
 Here, `say-hello` is user-defined function that takes a string argument and
@@ -300,34 +177,25 @@ returns a `p` node with a single child, the text node of `msg`.
 Because components are functions, they can be passed to [higher-order functions][hof] like `map`:
 
 ``` clojurescript
-(page "index.html")
-
 (defn make-list [& items]
-  (ol (map li items)))
+  (h/ol (map h/li items)))
   
-(html
-  (head
-    (title "Hello world"))
-  (body
-    (make-list "one" "two" "three")))
+(make-list "one" "two" "three")
 ```
 
 In this example:
 
 1. `make-list` takes any number of `items`, which should be strings
-1. The expression `(map li items)` maps the `li` constructor function over each string, resulting in a sequence of `li` nodes
+1. The expression `(map h/li items)` maps the `h/li` constructor function over each string, resulting in a sequence of `li` nodes
 1. Each `li` produced by the `map` expression is appended to a new `ol` and the
    `ol` is returned. This demonstrates the HLisp convention that sequence
    arguments to constructor functions are appended to the resulting element.
-   * `apply` could also be used to construct an `ol` with children: `(apply ol (map li items))`
+   * `apply` could also be used to construct an `ol` with children: `(apply h/ol (map h/li items))`
 
 ### Component libraries
 
-Components can be extracted from `.cljs.hl` files into `.cljs` files where they
-can be organized to taste.
-
 `make-list` could be extracted to a `.cljs` file and referenced from
-`index.cljs.hl` by putting it in a file called `src/app/components.cljs`:
+other files by putting it in a file called `src/app/components.cljs`:
 
 ``` clojurescript
 (ns app.components
@@ -337,32 +205,32 @@ can be organized to taste.
   (h/ol (map h/li items)))
 ```
 
-`src/index.cljs.hl` becomes:
+`src/my/app.clj` becomes:
 
 ``` clojurescript
-(page "index.html"
+(ns my.app
   (:require [app.components :as c]))
 
-(html
-  (head
-    (title "Hello world"))
-  (body
-    (c/make-list "one" "two" "three")))
+(h/defn page
+  []
+  (h/div (c/make-list "one" "two" "three")))
 ```
 
 Medium to large-sized Hoplon applications typically consist of a small number of
-`.cljs.hl` files and a set of component libraries in `.cljs` files.
+files with components mounted directly in html files and a set of component
+libraries in `.cljs` files.
 
 Component libraries can also be extracted to separate Maven artifacts and
 distributed via [Clojars][clojars] or some other [Maven repository][mvn].
 
-### `defelem` convenience macro
+### `h/defelem` convenience macro
 
-The Hoplon-provided component constructors like `p` and `a` can receive
+The Hoplon-provided component constructors like `h/p` and `h/a` can receive
 attributes either as a map, or as a sequence of attribute name-value pairs
 succeeded by any number of child components.
 
-This functionality is extended to user-defined custom components using the `defelem` macro for defining components.
+This functionality is extended to user-defined custom components using the `h/defelem`
+macro for defining components.
 
 For example, consider this updated version of `make-list` (`hoplon.core` is abbreviated as `h`):
 
@@ -410,9 +278,6 @@ function body:
 `defelem` is a macro defined in the [hoplon.core][hoplon.corec] Clojure
 namespace.
 
-Like other macros defined in the `hoplon.core` Clojure namespace, it is usable
-without qualification in `.cljs.hl` files.
-
 # Components with cells
 
 By themselves, [components](#Components) are *static*. That is, they don't
@@ -441,13 +306,11 @@ introduction to Javelin you can check out the [Javelin README][hj].
 
 ### Including Javelin functions and macros
 
-Javelin functions and macros are referred automatically into sources with the
-`.cljs.hl` extension in Boot-based Hoplon projects. In a regular `.cljs` file,
-you can include Javelin using something like this:
+In a regular `.cljs` file, you can include Javelin using something like this:
 
 ``` clojurescript
 (ns your-ns
-  (:require [javelin.core :refer [cell] :refer-macros [cell=]]))
+  (:require [javelin.core :refer [cell cell=]]))
 ```
 
 ### Input cells
