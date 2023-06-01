@@ -13,9 +13,7 @@
     * [Create a scratch project for experimenting](#create-a-scratch-project-for-experimenting)
 * [Components](#components)
   * [HLisp](#hlisp)
-    * [.cljs file format](#cljs-file-format)
-      * [.cljs file with manual HTML](#cljs-file-with-manual-html)
-    * [Relationship to HTML and prerender](#relationship-to-html-and-prerender)
+    * [Relationship to HTML](#relationship-to-html)
   * [Custom Components](#custom-components)
     * [Component definition and invocation](#component-definition-and-invocation)
     * [Higher-order functions and components](#higher-order-functions-and-components)
@@ -223,7 +221,7 @@ libraries in `.cljs` files.
 Component libraries can also be extracted to separate Maven artifacts and
 distributed via [Clojars][clojars] or some other [Maven repository][mvn].
 
-### `h/defelem` convenience macro
+### `defelem` convenience macro
 
 The Hoplon-provided component constructors like `h/p` and `h/a` can receive
 attributes either as a map, or as a sequence of attribute name-value pairs
