@@ -352,20 +352,22 @@ applications mitigate [callback hell][callback-hell].
 
 ### Input cell counter example
 
-In the following example .cljs.hl file, the `counter` cell is incremented, and
+In the following example, the `counter` cell is incremented, and
 its value printed to the JavaScript console every time the button is clicked:
 
 ``` clojurescript
-(page "index.html")
+(ns my.example
+  (:require
+    [hoplon.core :as h]
+    [javelin.core :refer [cell]]))
 
 (def counter (cell 0))
 
 (add-watch counter :log (fn [_ _ _ v] (.log js/console v)))
 
-(html
-  (head (title "Counter Example"))
-  (body
-    (button :click #(swap! counter inc) "Increment!")))
+(h/defelem view []
+  (h/div
+    (h/button :click #(swap! counter inc) "Increment!")))
 ```
 
 > Hoplon HTML constructor functions can take any jQuery event keyword and a
@@ -395,7 +397,7 @@ of a function that's applied whenever its arguments change.
 > contributing to the value should be modified. 
 >
 > Lenses are also created with the `formula` function. For more on lenses, check
-> out the [Javelin README][jh].
+> out the [Javelin README][hj].
 
 ### Formula cell counter example
 
@@ -498,14 +500,10 @@ In particular, we will examine the three ways a cell value can influence the way
 
 | Term | Definition |
 | --- | --- |
-| `boot` | The [Boot](http://boot-clj.com/) command-line build tool, necessary to use Hoplon |
-|`boot.properties`| Used to pin the versions of Clojure and Boot used on a per-project basis|
-| `build.boot`| Clojure file loaded by `boot` automatically if present in the current directory unless the `-B` flag is passed.  Used to describe the build process for a particular project.|
 | `cell` | `javelin.core/cell`, function, creates a new input cell: `(def n (cell 0))` |
 | `cell=` | `javelin.core/cell=`, macro, creates a new formula cell `(def n+1 (cell= (inc n)))` |
 | component | A ClojureScript function that returns an HTML element that can be embedded in a page.  Used to extend HTML by modularizing behaviors and abstracting over other components and HTML elements. |
 | component constructor | Another term for "component", above. |
-| `.cljs.hl` | The file extension used by Hoplon-syntax ClojureScript files.  May use the `page` macro instead of the `ns` macro at the top, and Javelin and HLisp functions are automatically referred and so don't need to be qualified.  e.g. `(h1 (p "foo"))` can be written instead of `(hoplon.core/h1 (hoplon.core/p "foo"))` and `(cell 1)` can be writte instead of `(javelin.core/cell 1)`.  Hoplon apps tend to start as a single `.cljs.hl` file for convenience, but evolve into one or more `.cljs.hl` files that depend on the functions in many more `.cljs` files.  The `hoplon` Boot task compiles `.cljs.hl` files into `.cljs` files suitable for consumption by the ClojureScript compiler.|
 | ClojureScript | The [ClojureScript](http://clojurescript.org/) language and compiler, a dialect of [Clojure](http://clojure.org/) that targets the JavaScript platform. `.cljs.hl` files are compiled by the `hoplon` task into `.cljs` files that are converted into JavaScript by the ClojureScript compiler.|
 |`defelem`|`hoplon.core/defelem`, macro, convenience macro for creating components, or functions that return HTML objects.  Handles "boxing" attributes and children.  e.g. `(defelem example [attrs kids] {:attrs attrs, :kids kids})` when called like `(example :foo 1 :bar 2 (p "lol"))` returns `{:attrs {:foo 1, :bar 2}, :kids [#<[object HTMLParagraphElement]>]}`|
 | `defc` | `javelin.core/defc`, macro, creates a new input cell `(defc n 0)` |
@@ -513,13 +511,8 @@ In particular, we will examine the three ways a cell value can influence the way
 | `formula`| `javelin.core/formula`, function, converts "normal" functions into functions of cells that participate in Javelin's graph of cells.  e.g. `(cell= (println x))` is equivalent to `((formula println) x)`.  `cell=` compiles into ClojureScript code that calls the `formula` function.  `formula` can be [used from JavaScript](http://adzerk.com/blog/2015/06/splint-functional-first-aid-jquery/).|
 | Hoplon | The [Hoplon](http://hoplon.io/) Clojure and ClojureScript web framework |
 | Javelin | The [Javelin](https://github.com/hoplon/javelin) ClojureScript library bundled with Hoplon |
-| `page` | `hoplon.core/page`, macro, used at the top of `.cljs.hl` pages like `ns`, except declares HTML file to output instead of namespace |
-| `prerender` | Task for converting Hoplon pages to static HTML |
 | SPA | "Single-page Application", a browser-based application such as GMail that leverages the web browser as a rich client instead of as a hyperlinked document viewer.  Popular alternative to desktop apps since around when XMLHttpRequest/Ajax techniques entered the mainstream in 2007.  Hoplon was built specifically to build SPAs.|
-| task | Or [Boot task](https://github.com/boot-clj/boot/wiki/Tasks), adds some capability to a boot-based project.  Tasks can be consumed as Clojure libraries, or tasks can be written and used in a single project's `build.boot` file.  The Hoplon "compiler" that converts `.cljs.hl` files to `.cljs` files is implemented and distributed as a Clojure library containing a boot task, the `hoplon` task.|
 
-[bootclj]:       http://boot-clj.com/
-[castra]:        https://github.com/hoplon/castra
 [clj]:           http://clojure.org/
 [cljs]:          http://clojurescript.org/
 [clojars]:       https://clojars.org/
@@ -537,8 +530,6 @@ In particular, we will examine the three ways a cell value can influence the way
 [hoplon.svg]:    https://github.com/hoplon/hoplon/blob/master/src/hoplon/svg.cljs
 [lein]:          https://github.com/technomancy/leiningen
 [mvn]:           https://maven.apache.org/
-[perun]:         https://github.com/hashobject/perun
-[phantomjs]:     http://phantomjs.org/
 [seo]:           https://en.wikipedia.org/wiki/Search_engine_optimization
 [spa]:           https://en.wikipedia.org/wiki/Single-page_application
 [callback-hell]: http://callbackhell.com/
