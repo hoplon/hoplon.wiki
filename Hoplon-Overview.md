@@ -405,7 +405,10 @@ Here, we augment the counter example by adding a new *formula cell*, `even`. It
 contains `true` or `false`, depending on whether or not `counter` is even:
 
 ``` clojurescript
-(page "index.html")
+(ns my.example
+  (:require
+    [hoplon.core :as h]
+    [javelin.core :refer [cell formula]]))
 
 (def counter (cell 0))
 
@@ -414,10 +417,9 @@ contains `true` or `false`, depending on whether or not `counter` is even:
 (add-watch counter (fn [_ _ _ v] (.log js/console v)))
 (add-watch even (fn [_ _ _ v] (.log js/console v)))
 
-(html
-  (head (title "Counter Example"))
-  (body
-    (button :click #(swap! counter inc) "Increment!")))
+(h/defelem view []
+  (h/div
+    (h/button :click #(swap! counter inc) "Increment!")))
 ```
 
 ### The `formula` function
