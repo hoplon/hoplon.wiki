@@ -32,7 +32,7 @@ Install [deps-new](https://github.com/seancorfield/deps-new) if you haven't alre
 
 And then generate a starter project with:
 
-    clojure -Sdeps '{:deps {io.github.hoplon/project-template {:git/tag "v0.3.0" :git/sha "ed6ce5f"}}}' -Tnew create :template hoplon/hoplon :name example/address-book
+    clojure -Sdeps '{:deps {io.github.hoplon/project-template {:git/tag "v0.3.1" :git/sha "e6bf194"}}}' -Tnew create :template hoplon/hoplon :name example/address-book
 
 The above command creates an `address-book` directory wherever you ran it. The directory has the following structure:
 
