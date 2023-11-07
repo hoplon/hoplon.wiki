@@ -73,11 +73,11 @@ https://nodejs.org/en/download
 ### Create a scratch project for experimenting
 Install [deps-new](https://github.com/seancorfield/deps-new) if you haven't already:
 
-    clojure -Ttools install io.github.seancorfield/deps-new '{:git/tag "v0.5.2"}' :as new
+    clojure -Ttools install-latest :lib io.github.seancorfield/deps-new :as new
 
 And then generate a starter project with:
 
-    clojure -Sdeps '{:deps {io.github.hoplon/project-template {:git/tag "v0.3.0" :git/sha "ed6ce5f"}}}' -Tnew create :template hoplon/hoplon :name example/example-project
+    clojure -Sdeps '{:deps {io.github.hoplon/project-template {:git/tag "v0.3.2" :git/sha "5e5d95a"}}}' -Tnew create :template hoplon/hoplon :name example/address-book
 
 The above command creates an `address-book` directory wherever you ran it. The directory has the following structure:
 
