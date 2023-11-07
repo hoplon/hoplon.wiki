@@ -11,6 +11,7 @@ Hoplon is a library for making the frontend of web applications. Under the hood,
 - [[Attribute Providers]]
 - [[HTML Attributes and JS Events]]
 - [[Dynamic DOM Manipulation aka Template Macros]]
+- [[Hoplon Spec]]
 
 ### Community
 
