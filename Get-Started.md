@@ -83,7 +83,7 @@ Host these files with your favorite hosting provider.
 
 ## Editing
 
-After doing `npx shadow-cljs watch app` it is time for live editing! Open up `src/address_book.view.cljs` in your editor. You'll see something like this:
+After doing `npx shadow-cljs watch app` it is time for live editing! Open up `src/address_book/view.cljs` in your editor. You'll see something like this:
 
 ```clojure
 (ns address-book.view
